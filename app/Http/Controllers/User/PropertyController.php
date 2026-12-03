@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use App\Models\Property;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class PropertyController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $q = trim((string) $request->query('q', ''));
+        $type = (string) $request->query('type', 'all');
+        $bedrooms = (string) $request->query('bedrooms', 'all');
+        $minRent = $request->query('minRent');
+        $maxRent = $request->query('maxRent');
+        $availableOnly = $request->boolean('available_only');
+        $sort = (string) $request->query('sort', 'featured');
+
+        $query = Property::with('primaryImage');
+
+        if ($availableOnly) {
+            $query->where('status', 'Available');
+        }
+
+        if ($q !== '') {
+            $query->where(function ($sub) use ($q) {
+                $sub->where('name', 'like', "%{$q}%")
+                    ->orWhere('location', 'like', "%{$q}%")
+                    ->orWhere('type', 'like', "%{$q}%")
+                    ->orWhere('address', 'like', "%{$q}%");
+            });
+        }
+
+        if ($type !== 'all' && $type !== '') {
+            $query->where('type', $type);
+        }
+
+        if ($bedrooms !== 'all' && $bedrooms !== '') {
+            if ($bedrooms === '4+') {
+                $query->where('bedrooms', '>=', 4);
+            } elseif (is_numeric($bedrooms)) {
+                $query->where('bedrooms', (int) $bedrooms);
+            }
+        }
+
+        if (is_numeric($minRent) && (float) $minRent > 0) {
+            $query->where('monthly_rent', '>=', (float) $minRent);
+        }
+
+        if (is_numeric($maxRent) && (float) $maxRent > 0) {
+            $query->where('monthly_rent', '<=', (float) $maxRent);
+        }
+
+        if ($sort === 'price-asc') {
+            $query->orderBy('monthly_rent');
+        } elseif ($sort === 'price-desc') {
+            $query->orderByDesc('monthly_rent');
+        } else {
+            $query->orderByRaw("CASE WHEN status = 'Available' THEN 0 ELSE 1 END")
+                ->orderByDesc('is_featured')
+                ->orderBy('id');
+        }
+
+        $properties = $query->get();
+        $totalCount = Property::count();
+
+        return view('user.properties.index', [
+            'activePage' => 'properties',
+            'properties' => $properties,
+            'totalCount' => $totalCount,
+            'filters' => [
+                'q' => $q,
+                'type' => $type,
+                'bedrooms' => $bedrooms,
+                'minRent' => $minRent,
+                'maxRent' => $maxRent,
+                'available_only' => $availableOnly,
+                'sort' => $sort,
+            ],
+        ]);
+    }
+
+    public function show(Property $property): View
+    {
+        $property->load('images');
+
+        return view('user.properties.show', [
+            'activePage' => 'properties',
+            'property' => $property,
+        ]);
+    }
+}

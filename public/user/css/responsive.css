@@ -1,0 +1,172 @@
+/* ==========================================================================
+   RentNest - Responsive Media Queries (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-search-card {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-search-card .btn {
+    grid-column: span 2;
+  }
+
+  .properties-grid,
+  .loading-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .details-layout,
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-sidebar-card,
+  .booking-summary-card {
+    position: static;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .site-header.nav-open .nav-links,
+  .site-header.nav-open .nav-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+  }
+
+  .site-header.nav-open .nav-links {
+    top: var(--header-height);
+    gap: 4px;
+  }
+
+  .site-header.nav-open .nav-actions {
+    top: calc(var(--header-height) + 196px);
+    padding-top: 12px;
+    padding-bottom: 20px;
+  }
+
+  .hero-section {
+    padding: 56px 0 92px;
+    min-height: 460px;
+  }
+
+  .hero-search-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-search-card .btn {
+    grid-column: span 1;
+  }
+
+  .about-grid,
+  .contact-banner,
+  .auth-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .auth-visual {
+    min-height: 220px;
+    padding: 24px;
+  }
+
+  .auth-form-panel {
+    padding: 28px 22px;
+  }
+
+  .properties-grid,
+  .loading-grid,
+  .features-grid,
+  .filter-grid,
+  .amenities-grid,
+  .form-row-2,
+  .success-details-grid,
+  .about-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .properties-grid.is-list-view .property-card {
+    flex-direction: column;
+  }
+
+  .properties-grid.is-list-view .property-media {
+    width: 100%;
+    height: 220px;
+  }
+
+  .gallery-main {
+    height: 280px;
+  }
+
+  .gallery-thumbs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .gallery-thumb {
+    height: 60px;
+  }
+
+  .contact-banner {
+    padding: 28px 20px;
+  }
+
+  .booking-form-card,
+  .success-card {
+    padding: 24px 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .details-specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
