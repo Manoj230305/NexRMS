@@ -14,7 +14,7 @@
 <div class="page-header">
   <div>
     <h2>{{ $isEdit ? 'Edit Tenant: ' . $tenant->name : 'Add New Tenant' }}</h2>
-    <p>{{ $isEdit ? 'Update tenant contact details, assigned property, and agreement terms.' : 'Assign an available property and configure rental agreement terms.' }}</p>
+    <p>{{ $isEdit ? 'Update tenant contact details, assigned property, and rental start date.' : 'Assign an available property and set the rental start date.' }}</p>
   </div>
   <div class="page-actions">
     <a href="{{ route('admin.tenants.index') }}" class="btn btn-secondary">Back to Tenants</a>
@@ -51,13 +51,13 @@
       <div class="form-grid">
         <div class="form-group">
           <label for="tenantName" class="form-label">Full Name <span class="required-star">*</span></label>
-          <input type="text" id="tenantName" name="name" value="{{ old('name', $tenant?->name ?? $prefillBooking?->customer_name) }}" class="form-control @error('name') is-invalid @enderror" placeholder="e.g. Karthik Subramanian" required />
+          <input type="text" id="tenantName" name="name" value="{{ old('name', $tenant?->name ?? $prefillBooking?->customer_name) }}" class="form-control @error('name') is-invalid @enderror" placeholder="Enter Full Name" required />
           @error('name')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 
         <div class="form-group">
-          <label for="tenantEmail" class="form-label">Email Address <span class="required-star">*</span></label>
-          <input type="email" id="tenantEmail" name="email" value="{{ old('email', $tenant?->email ?? $prefillBooking?->email) }}" class="form-control @error('email') is-invalid @enderror" placeholder="e.g. karthik@example.com" required />
+          <label for="tenantEmail" class="form-label">Email Address</label>
+          <input type="email" id="tenantEmail" name="email" value="{{ old('email', $tenant?->email ?? $prefillBooking?->email) }}" class="form-control @error('email') is-invalid @enderror" placeholder="Enter Email Address (optional)" />
           @error('email')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 
@@ -107,28 +107,10 @@
           @error('security_deposit')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 
-        <div class="form-group">
+        <div class="form-group full-width">
           <label for="tenantStartDate" class="form-label">Rental Start Date <span class="required-star">*</span></label>
           <input type="date" id="tenantStartDate" name="start_date" value="{{ old('start_date', $tenant?->start_date?->toDateString() ?? $prefillBooking?->move_in_date?->toDateString() ?? now()->toDateString()) }}" class="form-control @error('start_date') is-invalid @enderror" required />
           @error('start_date')<div class="form-error">{{ $message }}</div>@enderror
-        </div>
-
-        <div class="form-group">
-          <label for="tenantDuration" class="form-label">Agreement Duration <span class="required-star">*</span></label>
-          @php $durVal = old('duration', $tenant?->duration ?? '11 Months'); @endphp
-          <select id="tenantDuration" name="duration" class="form-control @error('duration') is-invalid @enderror" required>
-            @foreach($durations as $dur)
-              <option value="{{ $dur }}" @selected($durVal === $dur)>{{ $dur === 'Custom' ? 'Custom End Date' : $dur }}</option>
-            @endforeach
-          </select>
-          @error('duration')<div class="form-error">{{ $message }}</div>@enderror
-        </div>
-
-        <div class="form-group">
-          <label for="tenantEndDate" class="form-label">Agreement End Date</label>
-          <input type="date" id="tenantEndDate" name="end_date" value="{{ old('end_date', $tenant?->end_date?->toDateString()) }}" class="form-control @error('end_date') is-invalid @enderror" />
-          <div class="form-hint">Auto-calculated from start date and duration (editable if applicable).</div>
-          @error('end_date')<div class="form-error">{{ $message }}</div>@enderror
         </div>
       </div>
 
@@ -149,21 +131,6 @@
     const propSelect = document.getElementById('tenantProperty');
     const rentInput = document.getElementById('tenantRent');
     const depositInput = document.getElementById('tenantDeposit');
-    const startInput = document.getElementById('tenantStartDate');
-    const durSelect = document.getElementById('tenantDuration');
-    const endInput = document.getElementById('tenantEndDate');
-
-    function calcEndDate(startStr, durLabel) {
-      if (!startStr) return '';
-      const match = String(durLabel).match(/(\d+)\s*Month/i);
-      if (!match) return '';
-      const months = parseInt(match[1], 10);
-      const [y, m, d] = startStr.split('-').map(Number);
-      if (!y || !m || !d) return '';
-      const dt = new Date(y, m - 1 + months, d);
-      dt.setDate(dt.getDate() - 1);
-      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
-    }
 
     if (propSelect) {
       propSelect.addEventListener('change', function () {
@@ -173,18 +140,6 @@
           depositInput.value = opt.dataset.deposit;
         }
       });
-    }
-
-    function syncEndDate() {
-      if (!durSelect || durSelect.value === 'Custom') return;
-      const computed = calcEndDate(startInput.value, durSelect.value);
-      if (computed) endInput.value = computed;
-    }
-
-    if (startInput && durSelect && endInput) {
-      if (!endInput.value) syncEndDate();
-      startInput.addEventListener('change', syncEndDate);
-      durSelect.addEventListener('change', syncEndDate);
     }
   });
 </script>

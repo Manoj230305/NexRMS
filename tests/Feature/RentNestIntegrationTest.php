@@ -227,13 +227,13 @@ class RentNestIntegrationTest extends TestCase
         $this->assertEquals('Paid', $record->status);
         $this->assertEquals(0.0, $record->balance);
 
-        // Dashboard, Reports & CSV export
+        // Dashboard, Reports & Excel export
         $this->actingAs($owner)->get('/admin/dashboard')->assertOk();
         $this->actingAs($owner)->get('/admin/reports')->assertOk();
         $this->actingAs($owner)
             ->get('/admin/reports/export?period=ALL')
             ->assertOk()
-            ->assertHeader('content-type', 'text/csv; charset=UTF-8');
+            ->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         $this->actingAs($owner)->get('/admin/settings')->assertOk();
     }
 }

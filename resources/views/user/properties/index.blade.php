@@ -28,7 +28,7 @@
 
         <select name="type" id="filter-type" class="filter-control" aria-label="Filter by Property Type" onchange="this.form.submit()">
           <option value="all" @selected($filters['type'] === 'all')>All Types</option>
-          @foreach(['Apartment', 'House', 'Villa', 'Independent House', 'Studio'] as $t)
+          @foreach(\App\Http\Requests\PropertyRequest::TYPES as $t)
             <option value="{{ $t }}" @selected($filters['type'] === $t)>{{ $t }}</option>
           @endforeach
         </select>

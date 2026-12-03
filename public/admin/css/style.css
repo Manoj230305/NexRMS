@@ -96,6 +96,7 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -104,6 +105,7 @@ body {
   color: var(--text-primary);
   line-height: 1.5;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 h1, h2, h3, .brand-logo, .kpi-value, .spotlight-amount {
@@ -638,10 +640,11 @@ img { display: block; max-width: 100%; }
   z-index: 30;
 }
 
-.topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
 
 .mobile-menu-btn {
   display: none;
+  flex-shrink: 0;
   width: 38px;
   height: 38px;
   border-radius: var(--radius-md);
@@ -677,7 +680,7 @@ img { display: block; max-width: 100%; }
   text-overflow: ellipsis;
 }
 
-.topbar-right { display: flex; align-items: center; gap: 10px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
 .demo-pill {
   display: inline-flex;
@@ -1130,6 +1133,7 @@ img { display: block; max-width: 100%; }
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
 }
 
 .card-header {
@@ -1151,6 +1155,15 @@ img { display: block; max-width: 100%; }
   grid-template-columns: 1.2fr 2fr;
   gap: 18px;
   margin-bottom: 22px;
+}
+
+.bento-overview > *,
+.dashboard-grid > *,
+.two-col-grid > *,
+.settings-grid > *,
+.kpi-bento-grid > *,
+.kpi-grid > * {
+  min-width: 0;
 }
 
 /* Bright Luminous Blue Spotlight Card (Light & Modern, not dark) */
@@ -2068,29 +2081,109 @@ textarea.form-control { resize: vertical; min-height: 96px; }
   .login-panel { padding: 36px 28px; }
   .login-mobile-brand { display: inline-flex; }
 
-  .sidebar { transform: translateX(-100%); }
+  .sidebar { transform: translateX(-100%); max-width: 85vw; }
   .sidebar.open { transform: translateX(0); }
   .sidebar-close-btn { display: inline-flex; }
   .main-wrapper { margin-left: 0; }
   .mobile-menu-btn { display: inline-flex; }
-  .topbar { padding: 0 18px; }
+  .topbar { padding: 0 18px; gap: 10px; }
   .two-col-grid, .settings-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
   .page-content { padding: 18px 16px 32px; }
-  .kpi-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .demo-pill, .profile-meta, .topbar-breadcrumb { display: none; }
-  .topbar-brand-mobile { display: inline-flex; }
+  .topbar { padding: 0 14px; }
+  .topbar-left { gap: 10px; }
+  .topbar-right { gap: 8px; }
+  .topbar-page-title { font-size: 1rem; }
+  .demo-pill, .profile-meta, .topbar-breadcrumb, .topbar-brand-mobile { display: none; }
+
+  .page-header { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 18px; }
+  .page-header h2 { font-size: 1.32rem; }
+  .page-actions { width: 100%; }
+
+  .kpi-bento-grid, .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kpi-card { padding: 15px 16px; gap: 10px; }
+  .kpi-value { font-size: 1.42rem; }
+
+  .quick-links-bar { flex-direction: column; align-items: stretch; padding: 16px; gap: 14px; }
+  .quick-links-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .quick-links-actions .btn { width: 100%; white-space: normal; text-align: center; padding: 9px 10px; font-size: 0.82rem; }
+
+  .card-header { padding: 15px 16px; }
+  .card-body { padding: 16px; }
+  .data-table th { padding: 11px 14px; }
+  .data-table td { padding: 12px 14px; }
+
   .form-grid, .detail-grid, .image-upload-box { grid-template-columns: 1fr; }
   .image-preview-frame { width: 100%; height: 180px; }
-  .modal-header { padding: 18px 20px 14px; }
-  .modal-body { padding: 18px 20px; }
-  .modal-footer { padding: 14px 20px 18px; }
+  .modal-header { padding: 18px 20px 12px; }
+  .modal-body { padding: 10px 20px 18px; }
+  .modal-footer { padding: 12px 20px 18px; }
+}
+
+@media (max-width: 640px) {
+  .topbar-portal-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: var(--radius-full);
+  }
+  .topbar-portal-label { display: none; }
+  .topbar-icon-btn { width: 38px; height: 38px; }
+  .profile-trigger { padding: 3px 8px 3px 3px; gap: 6px; }
+
+  .toolbar { padding: 14px 16px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .search-box { min-width: 0; max-width: 100%; width: 100%; }
+  .filter-group { width: 100%; }
+  .filter-group .rn-select-wrap { flex: 1 1 140px; min-width: 0; }
+
+  .svg-bar-chart { min-width: 0; width: 100%; height: auto; }
+  .occupancy-legend { width: 100%; min-width: 0; }
+
+  .page-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .page-actions > * { min-width: 0; }
+  .page-actions > :only-child { grid-column: 1 / -1; }
+  .page-actions .btn { width: 100%; padding: 9px 12px; font-size: 0.83rem; white-space: normal; text-align: center; }
+  .page-actions form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  .page-actions form .rn-select-wrap { flex: 1 1 160px; min-width: 0; }
+  .page-actions form .btn { width: auto; flex: 1 1 120px; }
 }
 
 @media (max-width: 540px) {
-  .kpi-bento-grid, .kpi-grid-4 { grid-template-columns: 1fr; }
-  .toolbar { padding: 14px 16px; }
-  .search-box { max-width: 100%; }
+  .dropdown-menu {
+    position: fixed;
+    top: calc(var(--topbar-height) + 6px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+  .dropdown-menu.dropdown-menu-sm {
+    left: auto;
+    right: 12px;
+    width: min(260px, calc(100vw - 24px));
+  }
+
+  .spotlight-card { padding: 20px; gap: 14px; }
+  .spotlight-amount { font-size: 1.75rem; }
+  .spotlight-footer { flex-direction: column; align-items: stretch; gap: 10px; }
+  .spotlight-footer .btn { width: 100%; justify-content: center; }
+
+  .summary-row { flex-wrap: wrap; gap: 8px; }
+  .kv-row { flex-wrap: wrap; gap: 4px 12px; }
+  .kv-val { text-align: left; }
+
+  .modal-backdrop { padding: 12px; }
+  .modal { border-radius: 18px; max-height: 92vh; }
+  .toast-container { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; }
+}
+
+@media (max-width: 420px) {
+  .kpi-bento-grid, .kpi-grid-4, .quick-links-actions { grid-template-columns: 1fr; }
+  .page-actions { grid-template-columns: 1fr; }
 }

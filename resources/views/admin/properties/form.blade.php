@@ -73,13 +73,13 @@
 
         <div class="form-group">
           <label for="propBedrooms" class="form-label">Bedrooms <span class="required-star">*</span></label>
-          <input type="number" id="propBedrooms" name="bedrooms" value="{{ old('bedrooms', $property?->bedrooms ?? 2) }}" class="form-control @error('bedrooms') is-invalid @enderror" min="1" max="15" required />
+          <input type="number" id="propBedrooms" name="bedrooms" value="{{ old('bedrooms', $property?->bedrooms ?? 2) }}" class="form-control @error('bedrooms') is-invalid @enderror" min="0" max="15" required />
           @error('bedrooms')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 
         <div class="form-group">
           <label for="propBathrooms" class="form-label">Bathrooms <span class="required-star">*</span></label>
-          <input type="number" id="propBathrooms" name="bathrooms" value="{{ old('bathrooms', $property?->bathrooms ?? 2) }}" class="form-control @error('bathrooms') is-invalid @enderror" min="1" max="15" required />
+          <input type="number" id="propBathrooms" name="bathrooms" value="{{ old('bathrooms', $property?->bathrooms ?? 2) }}" class="form-control @error('bathrooms') is-invalid @enderror" min="0" max="15" required />
           @error('bathrooms')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 

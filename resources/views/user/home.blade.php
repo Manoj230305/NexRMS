@@ -57,11 +57,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <select name="type" id="home-search-type" aria-label="Property Type">
           <option value="all">All Property Types</option>
-          <option value="Apartment">Apartment</option>
-          <option value="House">House</option>
-          <option value="Villa">Villa</option>
-          <option value="Independent House">Independent House</option>
-          <option value="Studio">Studio</option>
+          @foreach(\App\Http\Requests\PropertyRequest::TYPES as $t)
+            <option value="{{ $t }}">{{ $t }}</option>
+          @endforeach
         </select>
       </div>
 
@@ -91,7 +89,7 @@
     <div class="section-header">
       <span class="section-eyebrow">Handpicked Homes</span>
       <h2 class="section-title">Featured Rental Properties</h2>
-      <p class="section-subtitle">Discover well-maintained apartments, family houses, and garden villas ready for immediate move-in.</p>
+      <p class="section-subtitle">Discover well-maintained apartments, family houses, villas, and commercial shops ready for immediate move-in.</p>
     </div>
 
     <div id="featured-properties-grid" class="properties-grid">
@@ -131,7 +129,7 @@
         <span class="section-eyebrow">About NexRent</span>
         <h2>Comfortable Living Without Broker Hassles</h2>
         <p>
-          NexRent is a single-owner residential rental portfolio committed to providing clean, thoughtfully maintained homes across prime neighborhoods. From cozy 1 BHK studios to spacious 4 BHK garden villas, every property is inspected, maintained, and leased directly by the owner.
+          NexRent is a single-owner residential and commercial rental portfolio committed to providing clean, thoughtfully maintained spaces across prime neighborhoods. From apartments and family houses to spacious villas and commercial shops, every property is inspected, maintained, and leased directly by the owner.
         </p>
         <p>
           Browse every listing freely without creating an account. Only when you find the right home and click <strong>Book Now</strong> will we ask you to sign in and send your move-in request.
@@ -175,7 +173,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <h3>Well-Maintained Homes</h3>
-        <p>Every apartment, house, and villa undergoes thorough upkeep between tenancies so you move into a spotless home.</p>
+        <p>Every apartment, house, villa, and shop undergoes thorough upkeep between tenancies so you move into a spotless space.</p>
       </article>
 
       <article class="feature-card">

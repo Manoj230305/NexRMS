@@ -15,8 +15,13 @@
   <header id="site-header" class="site-header">
     <div class="container navbar">
       <a href="{{ route('home') }}" class="brand-logo">
-        <span class="brand-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg>
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.5 13.5L16 6.5L24.5 13.5V25C24.5 25.5523 24.0523 26 23.5 26H8.5C7.94772 26 7.5 25.5523 7.5 25V13.5Z" fill="rgba(255,255,255,0.14)"/>
+            <path d="M5.5 14L16 5.5L26.5 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.5 24.5V15.5L21.5 24.5V15.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="11.2" r="1.6" fill="#6ee7b7"/>
+          </svg>
         </span>
         <span class="brand-name">Nex<span>Rent</span></span>
       </a>
@@ -78,8 +83,13 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="{{ route('home') }}" class="brand-logo">
-            <span class="brand-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg>
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 13.5L16 6.5L24.5 13.5V25C24.5 25.5523 24.0523 26 23.5 26H8.5C7.94772 26 7.5 25.5523 7.5 25V13.5Z" fill="rgba(255,255,255,0.14)"/>
+                <path d="M5.5 14L16 5.5L26.5 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.5 24.5V15.5L21.5 24.5V15.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="11.2" r="1.6" fill="#6ee7b7"/>
+              </svg>
             </span>
             <span class="brand-name">Nex<span>Rent</span></span>
           </a>

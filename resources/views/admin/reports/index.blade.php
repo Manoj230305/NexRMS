@@ -9,7 +9,7 @@
 <div class="page-header">
   <div>
     <h2>Rental &amp; Income Reports</h2>
-    <p>Analyze live rent collection, occupancy rates, and download CSV statements.</p>
+    <p>Analyze live rent collection, occupancy rates, and download styled Excel statements.</p>
   </div>
   <div class="page-actions">
     <form method="GET" action="{{ route('admin.reports.index') }}" style="display:inline-flex;gap:10px;align-items:center;">
@@ -23,7 +23,7 @@
       </select>
       <button type="submit" class="btn btn-soft">Generate Report</button>
     </form>
-    <a href="{{ route('admin.reports.export', ['period' => $period]) }}" class="btn btn-primary">Download CSV</a>
+    <a href="{{ route('admin.reports.export', ['period' => $period]) }}" class="btn btn-primary">Download Excel</a>
   </div>
 </div>
 

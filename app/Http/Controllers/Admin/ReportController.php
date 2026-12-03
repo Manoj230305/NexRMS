@@ -6,10 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Property;
 use App\Models\RentRecord;
 use App\Models\Tenant;
+use App\Support\NexRentExcelExporter;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
 {
@@ -103,7 +104,7 @@ class ReportController extends Controller
         ]);
     }
 
-    public function exportCsv(Request $request): StreamedResponse
+    public function exportCsv(Request $request, NexRentExcelExporter $exporter): Response
     {
         $period = (string) $request->query('period', 'ALL');
 
@@ -113,46 +114,30 @@ class ReportController extends Controller
         }
         $records = $recordsQuery->orderByDesc('billing_cycle')->orderBy('due_date')->get();
 
-        $filename = 'nexrent-report-' . strtolower($period) . '.csv';
+        $periodLabel = $period === 'ALL'
+            ? 'All Months'
+            : Carbon::createFromFormat('Y-m', $period)->format('F Y');
 
-        return response()->streamDownload(function () use ($records) {
-            $out = fopen('php://output', 'w');
-            fputcsv($out, [
-                'Cycle',
-                'Tenant',
-                'Property',
-                'Location',
-                'Amount Due (INR)',
-                'Amount Paid (INR)',
-                'Balance (INR)',
-                'Due Date',
-                'Status',
-                'Last Payment Date',
-                'Payment Method',
-                'Reference',
-            ]);
+        $expected = $records->sum('amount_due');
+        $collected = $records->sum(fn ($r) => $r->amount_paid);
+        $pending = $records->whereIn('status', ['Pending', 'Partial'])->sum(fn ($r) => $r->balance);
+        $overdue = $records->where('status', 'Overdue')->sum(fn ($r) => $r->balance);
+        $collectionRate = $expected > 0 ? (int) round(($collected / $expected) * 100) : 0;
 
-            foreach ($records as $rec) {
-                $latest = $rec->payments->first();
-                fputcsv($out, [
-                    Carbon::createFromFormat('Y-m', $rec->billing_cycle)->format('F Y'),
-                    $rec->tenant?->name ?? 'Tenant',
-                    $rec->property?->name ?? 'Property',
-                    $rec->property?->location ?? '',
-                    $rec->amount_due,
-                    $rec->amount_paid,
-                    $rec->balance,
-                    $rec->due_date?->toDateString() ?? '',
-                    $rec->status,
-                    $latest?->payment_date?->toDateString() ?? '',
-                    $latest?->payment_method ?? '',
-                    $latest?->reference ?? '',
-                ]);
-            }
+        $xlsx = $exporter->buildRentReport($records, $periodLabel, [
+            'expected' => $expected,
+            'collected' => $collected,
+            'pending' => $pending,
+            'overdue' => $overdue,
+            'collectionRate' => $collectionRate,
+        ]);
 
-            fclose($out);
-        }, $filename, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
+        $filename = 'nexrent-report-' . strtolower($period) . '.xlsx';
+
+        return response($xlsx, 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Cache-Control' => 'max-age=0',
         ]);
     }
 }

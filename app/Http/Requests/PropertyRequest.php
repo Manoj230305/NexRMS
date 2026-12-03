@@ -11,8 +11,7 @@ class PropertyRequest extends FormRequest
         'Apartment',
         'House',
         'Villa',
-        'Independent House',
-        'Studio',
+        'Shops',
     ];
 
     public const AMENITIES = [
@@ -53,8 +52,8 @@ class PropertyRequest extends FormRequest
             'type' => ['required', Rule::in(self::TYPES)],
             'location' => ['required', 'string', 'min:3', 'max:255'],
             'address' => ['required', 'string', 'min:8', 'max:500'],
-            'bedrooms' => ['required', 'integer', 'min:1', 'max:15'],
-            'bathrooms' => ['required', 'integer', 'min:1', 'max:15'],
+            'bedrooms' => ['required', 'integer', 'min:0', 'max:15'],
+            'bathrooms' => ['required', 'integer', 'min:0', 'max:15'],
             'area_sqft' => ['nullable', 'integer', 'min:100', 'max:50000'],
             'furnishing' => ['nullable', 'string', 'max:255'],
             'monthly_rent' => ['required', 'numeric', 'min:500', 'max:10000000'],

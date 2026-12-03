@@ -65,7 +65,6 @@ class TenantController extends Controller
             'activePage' => 'tenants',
             'tenant' => null,
             'eligibleProperties' => $availableProperties,
-            'durations' => TenantRequest::DURATIONS,
             'prefillBooking' => $booking,
         ]);
     }
@@ -89,14 +88,12 @@ class TenantController extends Controller
                 'property_id' => $property->id,
                 'booking_request_id' => $data['booking_request_id'] ?? null,
                 'name' => trim($data['name']),
-                'email' => strtolower(trim($data['email'])),
+                'email' => ! empty($data['email']) ? strtolower(trim($data['email'])) : null,
                 'mobile' => preg_replace('/\s+/', '', $data['mobile']),
                 'address' => trim($data['address']),
                 'monthly_rent' => $data['monthly_rent'],
                 'security_deposit' => $data['security_deposit'],
                 'start_date' => $data['start_date'],
-                'duration' => $data['duration'],
-                'end_date' => $data['end_date'] ?? null,
                 'status' => 'Active',
             ]);
 
@@ -141,7 +138,6 @@ class TenantController extends Controller
             'activePage' => 'tenants',
             'tenant' => $tenant,
             'eligibleProperties' => $eligibleProperties,
-            'durations' => TenantRequest::DURATIONS,
             'prefillBooking' => null,
         ]);
     }
@@ -174,14 +170,12 @@ class TenantController extends Controller
             $tenant->update([
                 'property_id' => $tenant->status === 'Active' ? $newPropertyId : $tenant->property_id,
                 'name' => trim($data['name']),
-                'email' => strtolower(trim($data['email'])),
+                'email' => ! empty($data['email']) ? strtolower(trim($data['email'])) : null,
                 'mobile' => preg_replace('/\s+/', '', $data['mobile']),
                 'address' => trim($data['address']),
                 'monthly_rent' => $data['monthly_rent'],
                 'security_deposit' => $data['security_deposit'],
                 'start_date' => $data['start_date'],
-                'duration' => $data['duration'],
-                'end_date' => $data['end_date'] ?? null,
             ]);
 
             return null;
