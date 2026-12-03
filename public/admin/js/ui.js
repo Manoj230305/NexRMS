@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RentNest Admin Portal - UI Shell, Modals, Toasts & Custom Select Enhancer
+   NexRent Admin Portal - UI Shell, Modals, Toasts & Custom Select Enhancer
    ========================================================================== */
 (function (window, document) {
   'use strict';

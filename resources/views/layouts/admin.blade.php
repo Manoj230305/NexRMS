@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@yield('title', 'Dashboard — RentNest Admin Portal')</title>
+  <title>@yield('title', 'Dashboard — NexRent Admin Portal')</title>
   <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}" />
   @stack('styles')
 </head>
@@ -29,7 +29,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg>
           </span>
           <span>
-            RentNest
+            NexRent
             <span class="brand-sub">Admin Portal</span>
           </span>
         </a>
@@ -105,10 +105,10 @@
             <span class="brand-logo-icon" style="width:30px;height:30px;border-radius:8px;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
             </span>
-            <span>RentNest</span>
+            <span>NexRent</span>
           </a>
           <div class="topbar-title-group">
-            <div class="topbar-breadcrumb">@yield('breadcrumb', 'RentNest / Overview')</div>
+            <div class="topbar-breadcrumb">@yield('breadcrumb', 'NexRent / Overview')</div>
             <h1 class="topbar-page-title">@yield('page_title', 'Dashboard')</h1>
           </div>
         </div>

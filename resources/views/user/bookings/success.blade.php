@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'Booking Request Submitted — RentNest')
+@section('title', 'Booking Request Submitted — NexRent')
 @section('page', 'booking-success')
 
 @push('styles')

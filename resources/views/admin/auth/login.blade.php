@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign In — RentNest Admin Portal</title>
+  <title>Sign In — NexRent Admin Portal</title>
   <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}" />
 </head>
 <body class="login-page" data-page="login">
@@ -23,7 +23,7 @@
                 <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6" />
               </svg>
             </span>
-            <span>RentNest</span>
+            <span>NexRent</span>
           </div>
           <span class="login-showcase-badge">Owner Admin Portal</span>
         </div>
@@ -64,7 +64,7 @@
               <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6" />
             </svg>
           </span>
-          <span>RentNest Admin</span>
+          <span>NexRent Admin</span>
         </div>
 
         <div class="login-header">

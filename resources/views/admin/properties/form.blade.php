@@ -2,10 +2,10 @@
 
 @php $isEdit = (bool) $property; @endphp
 
-@section('title', ($isEdit ? 'Edit Property' : 'Add Property') . ' — RentNest Admin Portal')
+@section('title', ($isEdit ? 'Edit Property' : 'Add Property') . ' — NexRent Admin Portal')
 @section('page', 'properties')
 @section('page_title', $isEdit ? 'Edit Property' : 'Add Property')
-@section('breadcrumb', 'RentNest / Property Management / ' . ($isEdit ? 'Edit' : 'Add'))
+@section('breadcrumb', 'NexRent / Property Management / ' . ($isEdit ? 'Edit' : 'Add'))
 
 @section('content')
 <div class="page-header">

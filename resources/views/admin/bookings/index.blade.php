@@ -1,9 +1,9 @@
 @extends('layouts.admin')
 
-@section('title', 'Booking Requests — RentNest Admin Portal')
+@section('title', 'Booking Requests — NexRent Admin Portal')
 @section('page', 'bookings')
 @section('page_title', 'Booking Requests')
-@section('breadcrumb', 'RentNest / Booking Requests')
+@section('breadcrumb', 'NexRent / Booking Requests')
 
 @section('content')
 <div class="page-header">

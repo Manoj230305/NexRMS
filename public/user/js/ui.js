@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RentNest User Portal - UI Enhancements (Navbar, Toggles, Selects, Gallery)
+   NexRent User Portal - UI Enhancements (Navbar, Toggles, Selects, Gallery)
    ========================================================================== */
 (function (window, document) {
   'use strict';

@@ -113,7 +113,7 @@ class ReportController extends Controller
         }
         $records = $recordsQuery->orderByDesc('billing_cycle')->orderBy('due_date')->get();
 
-        $filename = 'rentnest-report-' . strtolower($period) . '.csv';
+        $filename = 'nexrent-report-' . strtolower($period) . '.csv';
 
         return response()->streamDownload(function () use ($records) {
             $out = fopen('php://output', 'w');

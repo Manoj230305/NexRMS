@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RentNest - Rental Management System (User Portal)
+   NexRent - Rental Management System (User Portal)
    Global Design System & Shared Styles
    ========================================================================== */
 
@@ -1310,6 +1310,16 @@ textarea.form-control {
   gap: 12px;
   font-size: 0.84rem;
   color: rgba(236, 253, 245, 0.65);
+}
+
+.footer-bottom a {
+  color: rgba(236, 253, 245, 0.85);
+  transition: color var(--transition);
+}
+
+.footer-bottom a:hover {
+  color: #6ee7b7;
+  text-decoration: underline;
 }
 
 /* ==========================================================================

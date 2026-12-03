@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', 'RentNest — Find Your Perfect Place to Call Home')</title>
+  <title>@yield('title', 'NexRent — Find Your Perfect Place to Call Home')</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
         <span class="brand-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg>
         </span>
-        <span class="brand-name">Rent<span>Nest</span></span>
+        <span class="brand-name">Nex<span>Rent</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -81,9 +81,9 @@
             <span class="brand-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg>
             </span>
-            <span class="brand-name">Rent<span>Nest</span></span>
+            <span class="brand-name">Nex<span>Rent</span></span>
           </a>
-          <p>Direct owner-managed residential rental homes across Madurai, Coimbatore, and Chennai. Clean agreements, zero brokerage, and responsive maintenance.</p>
+          <p>Direct owner-managed residential rental homes across Madurai. Clean agreements, zero brokerage, and responsive maintenance.</p>
         </div>
 
         <div>
@@ -107,7 +107,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; {{ date('Y') }} RentNest. All rights reserved.</span>
+        <span>&copy; {{ date('Y') }} NexRent. All rights reserved.</span>
+        <span class="footer-rights">Rights @ <a href="https://nexgendev.in" target="_blank" rel="noopener noreferrer">nexgendev.in</a></span>
       </div>
     </div>
   </footer>

@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'RentNest — Find Your Perfect Place to Call Home')
+@section('title', 'NexRent — Find Your Perfect Place to Call Home')
 @section('page', 'home')
 
 @section('content')
@@ -114,7 +114,7 @@
   <div class="container">
     <div class="about-grid">
       <div class="about-media">
-        <img src="{{ asset('user/assets/images/prop-villa-1.jpg') }}" alt="RentNest quality residential property">
+        <img src="{{ asset('user/assets/images/prop-villa-1.jpg') }}" alt="NexRent quality residential property">
         <div class="about-highlight-card">
           <div>
             <strong>10+ Years</strong>
@@ -128,10 +128,10 @@
       </div>
 
       <div class="about-content">
-        <span class="section-eyebrow">About RentNest</span>
+        <span class="section-eyebrow">About NexRent</span>
         <h2>Comfortable Living Without Broker Hassles</h2>
         <p>
-          RentNest is a single-owner residential rental portfolio committed to providing clean, thoughtfully maintained homes across prime neighborhoods. From cozy 1 BHK studios to spacious 4 BHK garden villas, every property is inspected, maintained, and leased directly by the owner.
+          NexRent is a single-owner residential rental portfolio committed to providing clean, thoughtfully maintained homes across prime neighborhoods. From cozy 1 BHK studios to spacious 4 BHK garden villas, every property is inspected, maintained, and leased directly by the owner.
         </p>
         <p>
           Browse every listing freely without creating an account. Only when you find the right home and click <strong>Book Now</strong> will we ask you to sign in and send your move-in request.

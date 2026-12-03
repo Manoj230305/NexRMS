@@ -120,7 +120,7 @@ class CustomerAuthController extends Controller
 
         return redirect()
             ->route('properties.index')
-            ->with('success', 'Registration successful! Welcome to RentNest.');
+            ->with('success', 'Registration successful! Welcome to NexRent.');
     }
 
     public function logout(Request $request): RedirectResponse

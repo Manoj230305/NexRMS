@@ -5,10 +5,10 @@
   $bookingPropId = $prefillBooking?->property_id;
 @endphp
 
-@section('title', ($isEdit ? 'Edit Tenant' : 'Add Tenant') . ' — RentNest Admin Portal')
+@section('title', ($isEdit ? 'Edit Tenant' : 'Add Tenant') . ' — NexRent Admin Portal')
 @section('page', 'tenants')
 @section('page_title', $isEdit ? 'Edit Tenant' : 'Add Tenant')
-@section('breadcrumb', 'RentNest / Tenant Management / ' . ($isEdit ? 'Edit' : 'Add'))
+@section('breadcrumb', 'NexRent / Tenant Management / ' . ($isEdit ? 'Edit' : 'Add'))
 
 @section('content')
 <div class="page-header">

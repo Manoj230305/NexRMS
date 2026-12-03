@@ -1,9 +1,9 @@
 @extends('layouts.admin')
 
-@section('title', 'Settings — RentNest Admin Portal')
+@section('title', 'Settings — NexRent Admin Portal')
 @section('page', 'settings')
 @section('page_title', 'Settings')
-@section('breadcrumb', 'RentNest / Settings')
+@section('breadcrumb', 'NexRent / Settings')
 
 @section('content')
 @php

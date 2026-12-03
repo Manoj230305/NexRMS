@@ -46,7 +46,7 @@ class AdminAuthController extends Controller
 
         return redirect()
             ->route('admin.dashboard')
-            ->with('success', 'Signed in to RentNest Admin Portal.');
+            ->with('success', 'Signed in to NexRent Admin Portal.');
     }
 
     public function logout(Request $request): RedirectResponse
