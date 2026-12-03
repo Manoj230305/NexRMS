@@ -36,11 +36,6 @@
           </div>
         @endif
 
-        <div class="demo-note-box">
-          <span><strong>Customer Account:</strong> Demo: <code>demo@nexrms.in</code> / <code>password123</code></span>
-          <button type="button" id="fill-demo-btn" class="text-link">Use Demo Account</button>
-        </div>
-
         @if($errors->any())
           <div class="alert alert-error">
             <div>{{ $errors->first() }}</div>
@@ -94,17 +89,3 @@
   </div>
 </section>
 @endsection
-
-@push('scripts')
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const fillBtn = document.getElementById('fill-demo-btn');
-    if (fillBtn) {
-      fillBtn.addEventListener('click', function () {
-        document.getElementById('login-email').value = 'demo@nexrms.in';
-        document.getElementById('login-password').value = 'password123';
-      });
-    }
-  });
-</script>
-@endpush

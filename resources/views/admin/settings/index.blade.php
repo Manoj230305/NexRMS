@@ -16,7 +16,7 @@
 <div class="page-header">
   <div>
     <h2>Owner Settings</h2>
-    <p>Manage your owner profile information, account password, and session controls.</p>
+    <p>Manage your owner profile details, contact information, and account password.</p>
   </div>
   <div class="page-actions">
     <form method="POST" action="{{ route('admin.logout') }}">
@@ -44,28 +44,28 @@
         </div>
       </div>
 
-      <form method="POST" action="{{ route('admin.settings.profile') }}" novalidate>
+      <form method="POST" action="{{ route('admin.settings.profile') }}" class="settings-form" novalidate>
         @csrf
         @method('PUT')
-        <div class="form-group" style="margin-bottom:16px;">
+        <div class="form-group">
           <label for="ownerName" class="form-label">Owner Full Name <span class="required-star">*</span></label>
           <input type="text" id="ownerName" name="name" value="{{ old('name', $owner->name) }}" class="form-control @error('name') is-invalid @enderror" required />
           @error('name')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 
-        <div class="form-group" style="margin-bottom:16px;">
+        <div class="form-group">
           <label for="ownerEmail" class="form-label">Email Address <span class="required-star">*</span></label>
           <input type="email" id="ownerEmail" name="email" value="{{ old('email', $owner->email) }}" class="form-control @error('email') is-invalid @enderror" required />
           @error('email')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 
-        <div class="form-group" style="margin-bottom:20px;">
+        <div class="form-group">
           <label for="ownerMobile" class="form-label">Mobile Number <span class="required-star">*</span></label>
           <input type="tel" id="ownerMobile" name="mobile" value="{{ old('mobile', $owner->mobile) }}" class="form-control @error('mobile') is-invalid @enderror" required />
           @error('mobile')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 
-        <div class="form-actions" style="margin-top:8px;">
+        <div class="form-actions">
           <button type="submit" class="btn btn-primary">Save Changes</button>
         </div>
       </form>
@@ -73,54 +73,48 @@
   </div>
 
   <!-- Change Password -->
-  <div style="display:flex;flex-direction:column;gap:22px;">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h3 class="card-title">Change Password</h3>
-          <p class="card-subtitle">Update your owner login password</p>
-        </div>
-      </div>
-      <div class="card-body">
-        <form method="POST" action="{{ route('admin.settings.password') }}" novalidate>
-          @csrf
-          @method('PUT')
-          <div class="form-group" style="margin-bottom:14px;">
-            <label for="currentPassword" class="form-label">Current Password <span class="required-star">*</span></label>
-            <input type="password" id="currentPassword" name="current_password" class="form-control @error('current_password') is-invalid @enderror" placeholder="Enter current password" required />
-            @error('current_password')<div class="form-error">{{ $message }}</div>@enderror
-          </div>
-
-          <div class="form-group" style="margin-bottom:14px;">
-            <label for="newPassword" class="form-label">New Password <span class="required-star">*</span></label>
-            <input type="password" id="newPassword" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Minimum 6 characters" required />
-            @error('password')<div class="form-error">{{ $message }}</div>@enderror
-          </div>
-
-          <div class="form-group" style="margin-bottom:18px;">
-            <label for="confirmPassword" class="form-label">Confirm New Password <span class="required-star">*</span></label>
-            <input type="password" id="confirmPassword" name="password_confirmation" class="form-control" placeholder="Re-enter new password" required />
-          </div>
-
-          <div class="form-actions" style="margin-top:8px;">
-            <button type="submit" class="btn btn-primary">Update Password</button>
-          </div>
-        </form>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Change Password</h3>
+        <p class="card-subtitle">Update your owner login credentials</p>
       </div>
     </div>
-
-    <div class="card">
-      <div class="card-header">
+    <div class="card-body">
+      <div class="settings-profile-banner">
+        <span class="settings-security-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
         <div>
-          <h3 class="card-title">Database Connection</h3>
-          <p class="card-subtitle">Shared MySQL backend status</p>
+          <div class="font-bold" style="font-size:1.05rem;">Account Security</div>
+          <div class="text-muted" style="font-size:0.84rem;">Use a strong password with at least 6 characters</div>
         </div>
       </div>
-      <div class="card-body">
-        <p class="text-muted" style="font-size:0.87rem;">
-          All properties, customer booking requests, tenants, rent records, and payments are persisted in your shared <strong>MySQL ({{ config('database.connections.mysql.database') }})</strong> database across both portals.
-        </p>
-      </div>
+
+      <form method="POST" action="{{ route('admin.settings.password') }}" class="settings-form" novalidate>
+        @csrf
+        @method('PUT')
+        <div class="form-group">
+          <label for="currentPassword" class="form-label">Current Password <span class="required-star">*</span></label>
+          <input type="password" id="currentPassword" name="current_password" class="form-control @error('current_password') is-invalid @enderror" placeholder="Enter current password" required />
+          @error('current_password')<div class="form-error">{{ $message }}</div>@enderror
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword" class="form-label">New Password <span class="required-star">*</span></label>
+          <input type="password" id="newPassword" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Minimum 6 characters" required />
+          @error('password')<div class="form-error">{{ $message }}</div>@enderror
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirm New Password <span class="required-star">*</span></label>
+          <input type="password" id="confirmPassword" name="password_confirmation" class="form-control" placeholder="Re-enter new password" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Update Password</button>
+        </div>
+      </form>
     </div>
   </div>
 </section>
