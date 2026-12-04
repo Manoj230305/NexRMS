@@ -121,7 +121,16 @@
             <div class="property-price" style="margin-bottom:0;">₹{{ number_format($property->monthly_rent, 0) }} <span>/ month</span></div>
             <div class="summary-meta-list">
               <div class="summary-meta-row"><span>Property Type</span><strong>{{ $property->type }}</strong></div>
-              <div class="summary-meta-row"><span>Configuration</span><strong>{{ $property->bedrooms }} Bed &bull; {{ $property->bathrooms }} Bath</strong></div>
+              <div class="summary-meta-row">
+                <span>Configuration</span>
+                <strong>
+                  @if($property->type === 'Shops')
+                    {{ $property->area_sqft ? $property->area_sqft . ' sq.ft' : 'Commercial Space' }}@if($property->bathrooms > 0) &bull; {{ $property->bathrooms }} Bath @endif
+                  @else
+                    {{ $property->bedrooms }} Bed &bull; {{ $property->bathrooms }} Bath
+                  @endif
+                </strong>
+              </div>
               <div class="summary-meta-row"><span>Security Deposit</span><strong>₹{{ number_format($property->security_deposit, 0) }}</strong></div>
               @if($property->furnishing)
                 <div class="summary-meta-row"><span>Furnishing</span><strong>{{ \Illuminate\Support\Str::before($property->furnishing, '(') }}</strong></div>

@@ -89,7 +89,7 @@
     <div class="section-header">
       <span class="section-eyebrow">Handpicked Homes</span>
       <h2 class="section-title">Featured Rental Properties</h2>
-      <p class="section-subtitle">Discover well-maintained apartments, family houses, villas, and commercial shops ready for immediate move-in.</p>
+      <p class="section-subtitle">Discover well-maintained apartments, family houses, villas, studios, and commercial shops ready for immediate move-in.</p>
     </div>
 
     <div id="featured-properties-grid" class="properties-grid">
@@ -110,49 +110,67 @@
 <!-- About Us Section -->
 <section id="about" class="page-section section-alt">
   <div class="container">
-    <div class="about-grid">
-      <div class="about-media">
-        <img src="{{ asset('user/assets/images/prop-villa-1.jpg') }}" alt="NexRent quality residential property">
-        <div class="about-highlight-card">
-          <div>
-            <strong>10+ Years</strong>
-            <span>Residential Property Care</span>
-          </div>
-          <div>
-            <strong>Zero Brokerage</strong>
-            <span>100% Direct Owner Lease</span>
+    <div class="about-shell">
+      <div class="about-grid">
+        <div class="about-media">
+          <img src="{{ asset('user/assets/images/prop-villa-1.jpg') }}" alt="NexRent quality residential and commercial properties">
+          <div class="about-media-scrim" aria-hidden="true"></div>
+          <div class="about-highlight-card">
+            <div class="about-stat">
+              <strong>10+ Years</strong>
+              <span>Property Care Experience</span>
+            </div>
+            <div class="about-stat-divider" aria-hidden="true"></div>
+            <div class="about-stat">
+              <strong>Zero Brokerage</strong>
+              <span>100% Direct Owner Lease</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="about-content">
-        <span class="section-eyebrow">About NexRent</span>
-        <h2>Comfortable Living Without Broker Hassles</h2>
-        <p>
-          NexRent is a single-owner residential and commercial rental portfolio committed to providing clean, thoughtfully maintained spaces across prime neighborhoods. From apartments and family houses to spacious villas and commercial shops, every property is inspected, maintained, and leased directly by the owner.
-        </p>
-        <p>
-          Browse every listing freely without creating an account. Only when you find the right home and click <strong>Book Now</strong> will we ask you to sign in and send your move-in request.
-        </p>
-        <ul class="about-checklist">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-            Transparent Monthly Rent
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-            Direct Owner Communication
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-            Well-Maintained Interiors
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-            Simple Booking Requests
-          </li>
-        </ul>
-        <a href="{{ route('properties.index') }}" class="btn btn-primary">Browse Available Homes</a>
+        <div class="about-content">
+          <span class="section-eyebrow">About NexRent</span>
+          <h2>Comfortable Living Without Broker Hassles</h2>
+          <p>
+            NexRent is a single-owner residential and commercial rental portfolio committed to providing clean, thoughtfully maintained spaces across prime neighborhoods. From cozy studios and apartments to spacious villas and commercial shops, every property is inspected, maintained, and leased directly by the owner.
+          </p>
+          <p>
+            Browse every listing freely without creating an account. Only when you find the right home and click <strong>Book Now</strong> will we ask you to sign in and send your move-in request.
+          </p>
+          <ul class="about-checklist">
+            <li>
+              <span class="about-check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Transparent Monthly Rent</span>
+            </li>
+            <li>
+              <span class="about-check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Direct Owner Communication</span>
+            </li>
+            <li>
+              <span class="about-check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Well-Maintained Interiors</span>
+            </li>
+            <li>
+              <span class="about-check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Simple Booking Requests</span>
+            </li>
+          </ul>
+          <div class="about-actions">
+            <a href="{{ route('properties.index') }}" class="btn btn-primary">
+              Browse Available Homes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Contact Owner</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -173,7 +191,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <h3>Well-Maintained Homes</h3>
-        <p>Every apartment, house, villa, and shop undergoes thorough upkeep between tenancies so you move into a spotless space.</p>
+        <p>Every apartment, house, villa, studio, and shop undergoes thorough upkeep between tenancies so you move into a spotless space.</p>
       </article>
 
       <article class="feature-card">

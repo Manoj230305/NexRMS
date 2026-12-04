@@ -11,6 +11,7 @@ class PropertyRequest extends FormRequest
         'Apartment',
         'House',
         'Villa',
+        'Studio',
         'Shops',
     ];
 
@@ -36,6 +37,8 @@ class PropertyRequest extends FormRequest
         ['label' => 'Highrise', 'path' => 'user/assets/images/prop-apartment-2.jpg'],
         ['label' => 'Duplex', 'path' => 'user/assets/images/prop-apartment-3.jpg'],
         ['label' => 'Home Hero', 'path' => 'user/assets/images/hero-home.jpg'],
+        ['label' => 'Modern House', 'path' => 'user/assets/images/house.jpeg'],
+        ['label' => 'Shops', 'path' => 'user/assets/images/shops.jpeg'],
     ];
 
     public function authorize(): bool
@@ -43,16 +46,24 @@ class PropertyRequest extends FormRequest
         return $this->user()?->isOwner() ?? false;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->input('type') === 'Shops') {
+            $this->merge(['bedrooms' => 0]);
+        }
+    }
+
     public function rules(): array
     {
         $presetPaths = array_column(self::PRESET_IMAGES, 'path');
+        $isShop = $this->input('type') === 'Shops';
 
         return [
             'name' => ['required', 'string', 'min:3', 'max:255'],
             'type' => ['required', Rule::in(self::TYPES)],
             'location' => ['required', 'string', 'min:3', 'max:255'],
             'address' => ['required', 'string', 'min:8', 'max:500'],
-            'bedrooms' => ['required', 'integer', 'min:0', 'max:15'],
+            'bedrooms' => [$isShop ? 'nullable' : 'required', 'integer', $isShop ? 'min:0' : 'min:1', 'max:15'],
             'bathrooms' => ['required', 'integer', 'min:0', 'max:15'],
             'area_sqft' => ['nullable', 'integer', 'min:100', 'max:50000'],
             'furnishing' => ['nullable', 'string', 'max:255'],

@@ -97,10 +97,12 @@
         <span class="spec-box-label">Built-up Area</span>
         <span class="spec-box-value">{{ $property->area_sqft ? $property->area_sqft . ' sq.ft' : 'Standard' }}</span>
       </div>
-      <div class="spec-box">
-        <span class="spec-box-label">Bedrooms</span>
-        <span class="spec-box-value">{{ $property->bedrooms }} {{ $property->bedrooms === 1 ? 'Bedroom' : 'Bedrooms' }}</span>
-      </div>
+      @if($property->type !== 'Shops')
+        <div class="spec-box">
+          <span class="spec-box-label">Bedrooms</span>
+          <span class="spec-box-value">{{ $property->bedrooms }} {{ $property->bedrooms === 1 ? 'Bedroom' : 'Bedrooms' }}</span>
+        </div>
+      @endif
       <div class="spec-box">
         <span class="spec-box-label">Bathrooms</span>
         <span class="spec-box-value">{{ $property->bathrooms }} {{ $property->bathrooms === 1 ? 'Bathroom' : 'Bathrooms' }}</span>

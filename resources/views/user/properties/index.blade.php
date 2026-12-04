@@ -20,26 +20,28 @@
 <section class="filter-section" aria-label="Filter Properties">
   <div class="container">
     <div class="filter-card">
-      <form id="filter-form" method="GET" action="{{ route('properties.index') }}" class="filter-grid">
+      <form id="filter-form" method="GET" action="{{ route('properties.index') }}" class="filter-grid {{ $filters['type'] === 'Shops' ? 'filter-grid-no-beds' : '' }}">
         <div class="filter-search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" name="q" id="filter-search" value="{{ $filters['q'] }}" class="filter-control" placeholder="Search by location or property name...">
         </div>
 
-        <select name="type" id="filter-type" class="filter-control" aria-label="Filter by Property Type" onchange="this.form.submit()">
+        <select name="type" id="filter-type" class="filter-control" aria-label="Filter by Property Type" onchange="if(this.value === 'Shops'){ const b = document.getElementById('filter-bedrooms'); if(b) b.disabled = true; } this.form.submit()">
           <option value="all" @selected($filters['type'] === 'all')>All Types</option>
           @foreach(\App\Http\Requests\PropertyRequest::TYPES as $t)
             <option value="{{ $t }}" @selected($filters['type'] === $t)>{{ $t }}</option>
           @endforeach
         </select>
 
-        <select name="bedrooms" id="filter-bedrooms" class="filter-control" aria-label="Filter by Bedrooms" onchange="this.form.submit()">
-          <option value="all" @selected($filters['bedrooms'] === 'all')>All Bedrooms</option>
-          <option value="1" @selected($filters['bedrooms'] === '1')>1 BHK</option>
-          <option value="2" @selected($filters['bedrooms'] === '2')>2 BHK</option>
-          <option value="3" @selected($filters['bedrooms'] === '3')>3 BHK</option>
-          <option value="4+" @selected($filters['bedrooms'] === '4+')>4+ BHK</option>
-        </select>
+        @if($filters['type'] !== 'Shops')
+          <select name="bedrooms" id="filter-bedrooms" class="filter-control" aria-label="Filter by Bedrooms" onchange="this.form.submit()">
+            <option value="all" @selected($filters['bedrooms'] === 'all')>All Bedrooms</option>
+            <option value="1" @selected($filters['bedrooms'] === '1')>1 BHK</option>
+            <option value="2" @selected($filters['bedrooms'] === '2')>2 BHK</option>
+            <option value="3" @selected($filters['bedrooms'] === '3')>3 BHK</option>
+            <option value="4+" @selected($filters['bedrooms'] === '4+')>4+ BHK</option>
+          </select>
+        @endif
 
         <input type="number" name="minRent" id="filter-min-rent" value="{{ $filters['minRent'] }}" class="filter-control" placeholder="Min Rent (₹)" min="0" step="500" aria-label="Minimum Rent">
         <input type="number" name="maxRent" id="filter-max-rent" value="{{ $filters['maxRent'] }}" class="filter-control" placeholder="Max Rent (₹)" min="0" step="500" aria-label="Maximum Rent">

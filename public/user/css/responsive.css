@@ -141,6 +141,19 @@
     height: 60px;
   }
 
+  .about-shell {
+    padding: 20px;
+  }
+
+  .about-media {
+    min-height: 290px;
+    height: 290px;
+  }
+
+  .about-content {
+    padding: 0;
+  }
+
   .contact-banner {
     padding: 28px 20px;
   }

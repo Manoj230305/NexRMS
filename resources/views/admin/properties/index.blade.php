@@ -94,7 +94,7 @@
                   <img src="{{ $prop->primary_image_url }}" alt="{{ $prop->name }}" class="prop-thumb" />
                   <div>
                     <span class="cell-title">{{ $prop->name }}</span>
-                    <span class="cell-sub">{{ $prop->type }} · {{ $prop->bedrooms }} Bed · {{ $prop->bathrooms }} Bath</span>
+                    <span class="cell-sub">{{ $prop->type }} · {{ $prop->type === 'Shops' ? ($prop->bathrooms . ' Bath') : ($prop->bedrooms . ' Bed · ' . $prop->bathrooms . ' Bath') }}</span>
                   </div>
                 </div>
               </td>
@@ -180,7 +180,7 @@
               </div>
               <div class="detail-card">
                 <div class="detail-item-label">Property Type</div>
-                <div class="detail-item-value">${ui.escapeHtml(prop.type)} (${prop.bedrooms} Bed / ${prop.bathrooms} Bath)</div>
+                <div class="detail-item-value">${ui.escapeHtml(prop.type)} (${prop.type === 'Shops' ? `${prop.bathrooms} Bath` : `${prop.bedrooms} Bed / ${prop.bathrooms} Bath`})</div>
               </div>
               <div class="detail-card">
                 <div class="detail-item-label">Monthly Rent</div>

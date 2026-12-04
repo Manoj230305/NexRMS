@@ -38,6 +38,10 @@ class PropertyController extends Controller
             $query->where('type', $type);
         }
 
+        if ($type === 'Shops') {
+            $bedrooms = 'all';
+        }
+
         if ($bedrooms !== 'all' && $bedrooms !== '') {
             if ($bedrooms === '4+') {
                 $query->where('bedrooms', '>=', 4);

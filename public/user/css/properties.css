@@ -59,6 +59,10 @@
   align-items: center;
 }
 
+.filter-grid.filter-grid-no-beds {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto;
+}
+
 .filter-control {
   width: 100%;
   min-width: 0;
