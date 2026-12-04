@@ -4,12 +4,14 @@ namespace Tests\Feature;
 
 use App\Models\BookingRequest;
 use App\Models\Property;
+use App\Models\PropertyImage;
 use App\Models\RentRecord;
 use App\Models\Tenant;
 use App\Models\User;
 use Database\Seeders\RentNestSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -20,7 +22,65 @@ class RentNestIntegrationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // Owner is seeded via RentNestSeeder; create isolated fixtures for integration tests
         $this->seed(RentNestSeeder::class);
+
+        User::create([
+            'name' => 'Demo Customer',
+            'email' => 'customer@example.test',
+            'mobile' => '9876543210',
+            'role' => 'customer',
+            'password' => Hash::make('password123'),
+        ]);
+
+        $availableProp = Property::create([
+            'name' => 'Fixture 2 BHK Apartment',
+            'type' => 'Apartment',
+            'location' => 'Anna Nagar, Madurai',
+            'address' => 'Flat 101, Green View, Anna Nagar, Madurai',
+            'bedrooms' => 2,
+            'bathrooms' => 2,
+            'monthly_rent' => 14000,
+            'security_deposit' => 28000,
+            'status' => 'Available',
+            'is_featured' => true,
+            'description' => 'Spacious 2 BHK apartment for integration tests.',
+            'amenities' => ['Covered Parking'],
+        ]);
+        PropertyImage::create([
+            'property_id' => $availableProp->id,
+            'image_path' => 'user/assets/images/prop-apartment-1.jpg',
+            'is_primary' => true,
+            'sort_order' => 0,
+        ]);
+
+        $rentedProp = Property::create([
+            'name' => 'Fixture 3 BHK House',
+            'type' => 'House',
+            'location' => 'KK Nagar, Madurai',
+            'address' => 'No. 14, Lotus Street, KK Nagar, Madurai',
+            'bedrooms' => 3,
+            'bathrooms' => 2,
+            'monthly_rent' => 18000,
+            'security_deposit' => 36000,
+            'status' => 'Rented',
+            'is_featured' => false,
+            'description' => 'Occupied 3 BHK house for integration tests.',
+            'amenities' => ['Power Backup'],
+        ]);
+
+        Tenant::create([
+            'property_id' => $rentedProp->id,
+            'name' => 'Existing Active Tenant',
+            'email' => 'active.tenant@example.test',
+            'mobile' => '9840122310',
+            'address' => '14, East Masi Street, Madurai',
+            'monthly_rent' => 18000,
+            'security_deposit' => 36000,
+            'start_date' => '2026-06-01',
+            'status' => 'Active',
+        ]);
     }
 
     protected function owner(): User
@@ -35,7 +95,13 @@ class RentNestIntegrationTest extends TestCase
 
     public function test_public_user_portal_browsing_and_filtering(): void
     {
-        $this->get('/')->assertOk()->assertSee('Featured Rental Properties');
+        $response = $this->get('/');
+        $response->assertOk()
+            ->assertSee('Featured Rental Properties')
+            ->assertDontSee($this->owner()->email)
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
+
         $this->get('/properties')->assertOk()->assertSee('Our Properties');
         $this->get('/properties?q=Madurai&available_only=1')->assertOk();
 
@@ -57,7 +123,7 @@ class RentNestIntegrationTest extends TestCase
             ->assertSee('Continuing booking for: ' . $availableProp->name);
 
         $this->post('/login', [
-            'email' => 'demo@nexrms.in',
+            'email' => 'customer@example.test',
             'password' => 'password123',
             'property_id' => $availableProp->id,
         ])->assertRedirect("/booking/{$availableProp->id}");
@@ -76,8 +142,8 @@ class RentNestIntegrationTest extends TestCase
             'name' => 'Test Customer',
             'email' => 'newcustomer@example.com',
             'mobile' => '9876543211',
-            'password' => 'secret123',
-            'password_confirmation' => 'secret123',
+            'password' => 'Secret1234',
+            'password_confirmation' => 'Secret1234',
             'property_id' => $availableProp->id,
         ])->assertRedirect("/booking/{$availableProp->id}");
 
@@ -106,15 +172,21 @@ class RentNestIntegrationTest extends TestCase
             ->get("/booking-success/{$booking->id}")
             ->assertForbidden();
 
-        // Owner approves booking request
+        // Owner approves booking request once; cannot re-reject an already approved booking
         $this->actingAs($this->owner())
             ->patch("/admin/bookings/{$booking->id}/approve")
             ->assertRedirect();
 
         $this->assertEquals('Approved', $booking->fresh()->status);
+
+        $this->actingAs($this->owner())
+            ->patch("/admin/bookings/{$booking->id}/reject")
+            ->assertSessionHas('error');
+
+        $this->assertEquals('Approved', $booking->fresh()->status);
     }
 
-    public function test_admin_property_crud_and_image_upload(): void
+    public function test_admin_property_crud_and_shops_without_bedrooms(): void
     {
         Storage::fake('public');
 
@@ -136,9 +208,32 @@ class RentNestIntegrationTest extends TestCase
 
         $created = Property::where('name', 'Test Sunset Villa')->firstOrFail();
         $this->assertCount(1, $created->images);
+
+        // Shops do not require bedrooms and store bedrooms = 0
+        $this->actingAs($this->owner())
+            ->post('/admin/properties', [
+                'name' => 'Corner Retail Shop',
+                'type' => 'Shops',
+                'location' => 'Bypass Road, Madurai',
+                'address' => 'Shop 3, Bypass Road, Madurai 625016',
+                'bathrooms' => 1,
+                'monthly_rent' => 9500,
+                'security_deposit' => 19000,
+                'status' => 'Available',
+                'description' => 'Ground-floor commercial shop space.',
+                'preset_image' => 'user/assets/images/shops.jpeg',
+            ])->assertRedirect('/admin/properties');
+
+        $shop = Property::where('name', 'Corner Retail Shop')->firstOrFail();
+        $this->assertSame(0, $shop->bedrooms);
+
+        $this->get('/properties?type=Shops')
+            ->assertOk()
+            ->assertSee('Corner Retail Shop')
+            ->assertDontSee('id="filter-bedrooms"');
     }
 
-    public function test_tenant_assignment_single_active_rule_and_end_tenancy(): void
+    public function test_tenant_assignment_optional_fields_and_end_tenancy(): void
     {
         $availableProp = Property::where('status', 'Available')->firstOrFail();
         $rentedProp = Property::where('status', 'Rented')->firstOrFail();
@@ -147,32 +242,24 @@ class RentNestIntegrationTest extends TestCase
         $this->actingAs($this->owner())
             ->post('/admin/tenants', [
                 'name' => 'Duplicate Attempt',
-                'email' => 'dup@example.com',
-                'mobile' => '9876500000',
-                'address' => '10, Main Road, Madurai',
                 'property_id' => $rentedProp->id,
                 'monthly_rent' => 15000,
                 'security_deposit' => 30000,
-                'start_date' => now()->toDateString(),
-                'duration' => '11 Months',
             ])->assertSessionHasErrors('property_id');
 
-        // Assign tenant to Available property
+        // Assign tenant to Available property with optional email, mobile, address, start_date, and end_date omitted
         $this->actingAs($this->owner())
             ->post('/admin/tenants', [
                 'name' => 'Meera Nair',
-                'email' => 'meera@example.com',
-                'mobile' => '9876511111',
-                'address' => '12, Lake View Road, Madurai',
                 'property_id' => $availableProp->id,
                 'monthly_rent' => $availableProp->monthly_rent,
                 'security_deposit' => $availableProp->security_deposit,
-                'start_date' => now()->toDateString(),
-                'duration' => '11 Months',
             ])->assertRedirect('/admin/tenants');
 
         $this->assertEquals('Rented', $availableProp->fresh()->status);
-        $tenant = Tenant::where('email', 'meera@example.com')->firstOrFail();
+        $tenant = Tenant::where('name', 'Meera Nair')->firstOrFail();
+        $this->assertNull($tenant->email);
+        $this->assertNull($tenant->mobile);
 
         // End tenancy restores property to Available
         $this->actingAs($this->owner())
@@ -235,5 +322,20 @@ class RentNestIntegrationTest extends TestCase
             ->assertOk()
             ->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         $this->actingAs($owner)->get('/admin/settings')->assertOk();
+    }
+
+    public function test_admin_login_is_rate_limited(): void
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/admin/login', [
+                'email' => 'admin@rentnex.demo',
+                'password' => 'wrongpass',
+            ])->assertRedirect();
+        }
+
+        $this->post('/admin/login', [
+            'email' => 'admin@rentnex.demo',
+            'password' => 'wrongpass',
+        ])->assertStatus(429);
     }
 }

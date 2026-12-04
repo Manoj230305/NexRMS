@@ -25,15 +25,15 @@ Route::get('/properties/{property}', [UserPropertyController::class, 'show'])->n
 
 // Customer Authentication
 Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [CustomerAuthController::class, 'login'])->name('login.submit');
+Route::post('/login', [CustomerAuthController::class, 'login'])->middleware('throttle:login')->name('login.submit');
 Route::get('/register', [CustomerAuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [CustomerAuthController::class, 'register'])->name('register.submit');
+Route::post('/register', [CustomerAuthController::class, 'register'])->middleware('throttle:register')->name('register.submit');
 Route::post('/logout', [CustomerAuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 // Customer-only Booking Routes
 Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/booking/{property?}', [UserBookingController::class, 'create'])->name('booking.create');
-    Route::post('/booking/{property}', [UserBookingController::class, 'store'])->name('booking.store');
+    Route::post('/booking/{property}', [UserBookingController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
     Route::get('/booking-success/{bookingRequest}', [UserBookingController::class, 'success'])->name('booking.success');
 });
 
@@ -46,7 +46,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/', fn () => redirect()->route('admin.dashboard'));
 
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AdminAuthController::class, 'login'])->name('login.submit');
+    Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:login')->name('login.submit');
 
     Route::middleware(['auth', 'role:owner'])->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');

@@ -32,7 +32,7 @@
     <div class="card-header">
       <div>
         <h3 class="card-title">Owner Profile Information</h3>
-        <p class="card-subtitle">Displayed in the admin topbar and user portal contact details</p>
+        <p class="card-subtitle">Displayed in the admin topbar and owner profile</p>
       </div>
     </div>
     <div class="card-body">
@@ -102,7 +102,7 @@
 
         <div class="form-group">
           <label for="newPassword" class="form-label">New Password <span class="required-star">*</span></label>
-          <input type="password" id="newPassword" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Minimum 6 characters" required />
+          <input type="password" id="newPassword" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Minimum 8 characters" required />
           @error('password')<div class="form-error">{{ $message }}</div>@enderror
         </div>
 

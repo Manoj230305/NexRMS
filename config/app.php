@@ -123,4 +123,10 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'contact' => [
+        'name' => env('PUBLIC_CONTACT_NAME'),
+        'email' => env('PUBLIC_CONTACT_EMAIL', 'contact@nexrent.in'),
+        'mobile' => env('PUBLIC_CONTACT_PHONE'),
+    ],
+
 ];

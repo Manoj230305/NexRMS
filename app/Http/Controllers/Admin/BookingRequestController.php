@@ -54,6 +54,10 @@ class BookingRequestController extends Controller
 
     public function approve(Request $request, BookingRequest $bookingRequest): RedirectResponse
     {
+        if ($bookingRequest->status !== 'Pending') {
+            return back()->with('error', 'Only pending booking requests can be updated.');
+        }
+
         $validated = $request->validate([
             'admin_notes' => ['nullable', 'string', 'max:1000'],
         ]);
@@ -69,6 +73,10 @@ class BookingRequestController extends Controller
 
     public function reject(Request $request, BookingRequest $bookingRequest): RedirectResponse
     {
+        if ($bookingRequest->status !== 'Pending') {
+            return back()->with('error', 'Only pending booking requests can be updated.');
+        }
+
         $validated = $request->validate([
             'admin_notes' => ['nullable', 'string', 'max:1000'],
         ]);

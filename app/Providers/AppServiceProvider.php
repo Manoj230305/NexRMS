@@ -5,6 +5,9 @@ namespace App\Providers;
 use App\Models\BookingRequest;
 use App\Models\RentRecord;
 use App\Models\User;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -18,20 +21,33 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        RateLimiter::for('login', function (Request $request) {
+            $email = strtolower(trim((string) $request->input('email')));
+
+            return [
+                Limit::perMinute(5)->by($email . '|' . $request->ip()),
+                Limit::perMinute(15)->by($request->ip()),
+            ];
+        });
+
+        RateLimiter::for('register', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
+        });
+
+        RateLimiter::for('booking', function (Request $request) {
+            return Limit::perMinute(10)->by((string) ($request->user()?->id ?? $request->ip()));
+        });
+
         View::composer(['layouts.user', 'user.*'], function ($view) {
-            static $ownerInfo = null;
+            $owner = Schema::hasTable('users')
+                ? User::where('role', 'owner')->first()
+                : null;
 
-            if ($ownerInfo === null) {
-                $owner = Schema::hasTable('users')
-                    ? User::where('role', 'owner')->first()
-                    : null;
-
-                $ownerInfo = [
-                    'name' => $owner?->name ?? 'Shivakumar T K',
-                    'email' => $owner?->email ?? 'shivakumartk72@gmail.com',
-                    'mobile' => $owner?->mobile ?? '9842392135',
-                ];
-            }
+            $ownerInfo = [
+                'name' => config('app.contact.name') ?: ($owner?->name ?? 'NexRent Property Management'),
+                'email' => config('app.contact.email') ?: 'contact@nexrent.in',
+                'mobile' => config('app.contact.mobile') ?: ($owner?->mobile ?? '9842392135'),
+            ];
 
             $view->with('ownerInfo', $ownerInfo);
         });
