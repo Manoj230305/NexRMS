@@ -89,11 +89,12 @@ class TenantController extends Controller
                 'booking_request_id' => $data['booking_request_id'] ?? null,
                 'name' => trim($data['name']),
                 'email' => ! empty($data['email']) ? strtolower(trim($data['email'])) : null,
-                'mobile' => preg_replace('/\s+/', '', $data['mobile']),
-                'address' => trim($data['address']),
+                'mobile' => ! empty($data['mobile']) ? preg_replace('/\s+/', '', $data['mobile']) : null,
+                'address' => ! empty($data['address']) ? trim($data['address']) : null,
                 'monthly_rent' => $data['monthly_rent'],
                 'security_deposit' => $data['security_deposit'],
-                'start_date' => $data['start_date'],
+                'start_date' => $data['start_date'] ?? null,
+                'end_date' => $data['end_date'] ?? null,
                 'status' => 'Active',
             ]);
 
@@ -171,11 +172,12 @@ class TenantController extends Controller
                 'property_id' => $tenant->status === 'Active' ? $newPropertyId : $tenant->property_id,
                 'name' => trim($data['name']),
                 'email' => ! empty($data['email']) ? strtolower(trim($data['email'])) : null,
-                'mobile' => preg_replace('/\s+/', '', $data['mobile']),
-                'address' => trim($data['address']),
+                'mobile' => ! empty($data['mobile']) ? preg_replace('/\s+/', '', $data['mobile']) : null,
+                'address' => ! empty($data['address']) ? trim($data['address']) : null,
                 'monthly_rent' => $data['monthly_rent'],
                 'security_deposit' => $data['security_deposit'],
-                'start_date' => $data['start_date'],
+                'start_date' => $data['start_date'] ?? null,
+                'end_date' => $data['end_date'] ?? null,
             ]);
 
             return null;

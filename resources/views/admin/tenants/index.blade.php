@@ -70,12 +70,13 @@
                 'initials' => $initials,
                 'email' => $tenant->email,
                 'mobile' => $tenant->mobile,
-                'address' => $tenant->address,
+                'address' => $tenant->address ?: '—',
                 'property_name' => $tenant->property?->name ?? 'Unassigned',
                 'property_location' => $tenant->property?->location ?? '—',
                 'monthly_rent' => number_format($tenant->monthly_rent, 0),
                 'security_deposit' => number_format($tenant->security_deposit, 0),
                 'start_date' => $tenant->start_date?->format('d M Y') ?? '—',
+                'end_date' => $tenant->end_date?->format('d M Y') ?? '—',
                 'status' => $tenant->status,
                 'edit_url' => route('admin.tenants.edit', $tenant),
               ];
@@ -86,7 +87,9 @@
                   <span class="avatar-circle">{{ $initials }}</span>
                   <div>
                     <span class="cell-title">{{ $tenant->name }}</span>
-                    <span class="cell-sub">{{ $tenant->email ?: '—' }}</span>
+                    @if($tenant->email)
+                      <span class="cell-sub">{{ $tenant->email }}</span>
+                    @endif
                   </div>
                 </div>
               </td>
@@ -94,10 +97,10 @@
                 <span class="cell-title" style="font-weight:500;">{{ $tenant->property?->name ?? 'Unassigned' }}</span>
                 <span class="cell-sub">{{ $tenant->property?->location ?? 'Property removed' }}</span>
               </td>
-              <td>{{ $tenant->mobile }}</td>
+              <td>{{ $tenant->mobile ?: '—' }}</td>
               <td>
                 <span class="cell-title">₹{{ number_format($tenant->monthly_rent, 0) }}</span>
-                <span class="cell-sub">{{ $tenant->start_date ? 'Since ' . $tenant->start_date->format('d M Y') : '' }}</span>
+                <span class="cell-sub">{{ $tenant->end_date ? 'Ends ' . $tenant->end_date->format('d M Y') : ($tenant->start_date ? 'Since ' . $tenant->start_date->format('d M Y') : 'Ongoing') }}</span>
               </td>
               <td>
                 <span class="badge {{ $tenant->status === 'Active' ? 'badge-active' : 'badge-vacated' }}">
@@ -174,7 +177,7 @@
                 <span class="avatar-circle avatar-lg">${ui.escapeHtml(t.initials)}</span>
                 <div>
                   <div style="font-weight:700;font-size:1.05rem;">${ui.escapeHtml(t.name)}</div>
-                  <div style="font-size:0.84rem;color:var(--text-muted);">${t.email ? ui.escapeHtml(t.email) + ' · ' : ''}${ui.escapeHtml(t.mobile)}</div>
+                  <div style="font-size:0.84rem;color:var(--text-muted);">${[t.email, t.mobile].filter(Boolean).map(ui.escapeHtml).join(' · ') || 'No contact info'}</div>
                 </div>
               </div>
               <span class="badge ${badgeCls}">${ui.escapeHtml(t.status)}</span>
@@ -184,7 +187,8 @@
               <div class="detail-card"><div class="detail-item-label">Property Location</div><div class="detail-item-value">${ui.escapeHtml(t.property_location)}</div></div>
               <div class="detail-card"><div class="detail-item-label">Monthly Rent</div><div class="detail-item-value">₹${ui.escapeHtml(t.monthly_rent)}</div></div>
               <div class="detail-card"><div class="detail-item-label">Security Deposit</div><div class="detail-item-value">₹${ui.escapeHtml(t.security_deposit)}</div></div>
-              <div class="detail-card full"><div class="detail-item-label">Rental Start Date</div><div class="detail-item-value">${ui.escapeHtml(t.start_date)}</div></div>
+              <div class="detail-card"><div class="detail-item-label">Rental Start Date</div><div class="detail-item-value">${ui.escapeHtml(t.start_date)}</div></div>
+              <div class="detail-card"><div class="detail-item-label">Rental End Date</div><div class="detail-item-value">${ui.escapeHtml(t.end_date)}</div></div>
               <div class="detail-card full"><div class="detail-item-label">Permanent Address</div><div class="detail-item-value">${ui.escapeHtml(t.address)}</div></div>
             </div>
           `,

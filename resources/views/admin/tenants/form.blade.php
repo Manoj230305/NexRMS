@@ -60,25 +60,25 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="tenantName" class="form-label">Full Name <span class="required-star">*</span></label>
-              <input type="text" id="tenantName" name="name" value="{{ old('name', $tenant?->name ?? $prefillBooking?->customer_name) }}" class="form-control @error('name') is-invalid @enderror" placeholder="e.g. Karthik Subramanian" required />
+              <input type="text" id="tenantName" name="name" value="{{ old('name', $tenant?->name ?? $prefillBooking?->customer_name) }}" class="form-control @error('name') is-invalid @enderror" placeholder="Enter Full Name" required />
               @error('name')<div class="form-error">{{ $message }}</div>@enderror
             </div>
 
             <div class="form-group">
-              <label for="tenantMobile" class="form-label">Mobile Number <span class="required-star">*</span></label>
-              <input type="tel" id="tenantMobile" name="mobile" value="{{ old('mobile', $tenant?->mobile ?? $prefillBooking?->mobile) }}" class="form-control @error('mobile') is-invalid @enderror" placeholder="10-digit mobile number" required />
+              <label for="tenantMobile" class="form-label">Mobile Number</label>
+              <input type="tel" id="tenantMobile" name="mobile" value="{{ old('mobile', $tenant?->mobile ?? $prefillBooking?->mobile) }}" class="form-control @error('mobile') is-invalid @enderror" placeholder="10-digit mobile number (optional)" />
               @error('mobile')<div class="form-error">{{ $message }}</div>@enderror
             </div>
 
             <div class="form-group full-width">
               <label for="tenantEmail" class="form-label">Email Address</label>
-              <input type="email" id="tenantEmail" name="email" value="{{ old('email', $tenant?->email ?? $prefillBooking?->email) }}" class="form-control @error('email') is-invalid @enderror" placeholder="e.g. karthik@example.com (optional)" />
+              <input type="email" id="tenantEmail" name="email" value="{{ old('email', $tenant?->email ?? $prefillBooking?->email) }}" class="form-control @error('email') is-invalid @enderror" placeholder="Enter Mail ID (optional)" />
               @error('email')<div class="form-error">{{ $message }}</div>@enderror
             </div>
 
             <div class="form-group full-width">
-              <label for="tenantAddress" class="form-label">Permanent Address <span class="required-star">*</span></label>
-              <textarea id="tenantAddress" name="address" class="form-control @error('address') is-invalid @enderror" placeholder="Door No., Street, Locality, City &amp; PIN" required style="min-height:92px;">{{ old('address', $tenant?->address) }}</textarea>
+              <label for="tenantAddress" class="form-label">Permanent Address</label>
+              <textarea id="tenantAddress" name="address" class="form-control @error('address') is-invalid @enderror" placeholder="Door No., Street, Locality, City &amp; PIN (optional)" style="min-height:90px;">{{ old('address', $tenant?->address) }}</textarea>
               @error('address')<div class="form-error">{{ $message }}</div>@enderror
             </div>
           </div>
@@ -131,10 +131,16 @@
               @error('security_deposit')<div class="form-error">{{ $message }}</div>@enderror
             </div>
 
-            <div class="form-group full-width">
-              <label for="tenantStartDate" class="form-label">Rental Start Date <span class="required-star">*</span></label>
-              <input type="date" id="tenantStartDate" name="start_date" value="{{ old('start_date', $tenant?->start_date?->toDateString() ?? $prefillBooking?->move_in_date?->toDateString() ?? now()->toDateString()) }}" class="form-control @error('start_date') is-invalid @enderror" required />
+            <div class="form-group">
+              <label for="tenantStartDate" class="form-label">Rental Start Date</label>
+              <input type="date" id="tenantStartDate" name="start_date" value="{{ old('start_date', $tenant?->start_date?->toDateString() ?? $prefillBooking?->move_in_date?->toDateString()) }}" class="form-control @error('start_date') is-invalid @enderror" />
               @error('start_date')<div class="form-error">{{ $message }}</div>@enderror
+            </div>
+
+            <div class="form-group">
+              <label for="tenantEndDate" class="form-label">Rental End Date</label>
+              <input type="date" id="tenantEndDate" name="end_date" value="{{ old('end_date', $tenant?->end_date?->toDateString()) }}" class="form-control @error('end_date') is-invalid @enderror" />
+              @error('end_date')<div class="form-error">{{ $message }}</div>@enderror
             </div>
           </div>
         </div>
