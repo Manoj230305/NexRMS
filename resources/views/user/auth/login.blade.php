@@ -73,11 +73,7 @@
             @enderror
           </div>
 
-          <div class="auth-meta-row">
-            <span style="color:var(--text-muted);font-size:0.82rem;">Are you the property owner? <a href="{{ route('admin.login') }}" class="text-link">Owner Login</a></span>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg btn-block">Login</button>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:8px;">Login</button>
         </form>
 
         <div class="auth-footer-switch">

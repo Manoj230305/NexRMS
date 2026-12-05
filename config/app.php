@@ -125,7 +125,7 @@ return [
 
     'contact' => [
         'name' => env('PUBLIC_CONTACT_NAME'),
-        'email' => env('PUBLIC_CONTACT_EMAIL', 'contact@nexrent.in'),
+        'email' => env('PUBLIC_CONTACT_EMAIL', 'chiwakumar1972@gmail.com'),
         'mobile' => env('PUBLIC_CONTACT_PHONE'),
     ],
 

@@ -43,10 +43,22 @@ class AppServiceProvider extends ServiceProvider
                 ? User::where('role', 'owner')->first()
                 : null;
 
+            $rawMobile = trim((string) (config('app.contact.mobile') ?: ($owner?->mobile ?? '9842392135')));
+            if ($rawMobile !== '' && ! str_starts_with($rawMobile, '+')) {
+                $digits = preg_replace('/\D+/', '', $rawMobile);
+                if (strlen($digits) === 12 && str_starts_with($digits, '91')) {
+                    $rawMobile = '+91 ' . substr($digits, 2);
+                } elseif (strlen($digits) === 10) {
+                    $rawMobile = '+91 ' . $digits;
+                } else {
+                    $rawMobile = '+91 ' . $rawMobile;
+                }
+            }
+
             $ownerInfo = [
                 'name' => config('app.contact.name') ?: ($owner?->name ?? 'NexRent Property Management'),
-                'email' => config('app.contact.email') ?: 'contact@nexrent.in',
-                'mobile' => config('app.contact.mobile') ?: ($owner?->mobile ?? '9842392135'),
+                'email' => config('app.contact.email') ?: 'chiwakumar1972@gmail.com',
+                'mobile' => $rawMobile,
             ];
 
             $view->with('ownerInfo', $ownerInfo);

@@ -98,6 +98,8 @@ class RentNestIntegrationTest extends TestCase
         $response = $this->get('/');
         $response->assertOk()
             ->assertSee('Featured Rental Properties')
+            ->assertSee('+91 9842392135')
+            ->assertSee('chiwakumar1972@gmail.com')
             ->assertDontSee($this->owner()->email)
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
             ->assertHeader('X-Content-Type-Options', 'nosniff');
@@ -326,6 +328,13 @@ class RentNestIntegrationTest extends TestCase
 
     public function test_admin_login_is_rate_limited(): void
     {
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertDontSee('Managed Portfolio')
+            ->assertDontSee('Monthly Target')
+            ->assertDontSee('Active Occupancy')
+            ->assertSee('Rent Ledger');
+
         for ($i = 0; $i < 5; $i++) {
             $this->post('/admin/login', [
                 'email' => 'admin@rentnex.demo',

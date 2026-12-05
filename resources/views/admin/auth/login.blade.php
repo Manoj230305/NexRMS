@@ -40,37 +40,20 @@
               </p>
             </div>
 
-            @if($totalUnits > 0)
-              <div class="login-glass-preview">
-                <div>
-                  <div class="glass-stat-label">Managed Portfolio</div>
-                  <div class="glass-stat-value">{{ $totalUnits }} {{ $totalUnits === 1 ? 'Unit' : 'Units' }}</div>
-                </div>
-                <div>
-                  <div class="glass-stat-label">Monthly Target</div>
-                  <div class="glass-stat-value">₹{{ number_format($monthlyTarget, 0) }}</div>
-                </div>
-                <div>
-                  <div class="glass-stat-label">Active Occupancy</div>
-                  <div class="glass-stat-value">{{ $occupancyPct }}%</div>
-                </div>
+            <div class="login-glass-preview">
+              <div>
+                <div class="glass-stat-label">Properties</div>
+                <div class="glass-stat-value">Listings</div>
               </div>
-            @else
-              <div class="login-glass-preview">
-                <div>
-                  <div class="glass-stat-label">Properties</div>
-                  <div class="glass-stat-value">Listings</div>
-                </div>
-                <div>
-                  <div class="glass-stat-label">Agreements</div>
-                  <div class="glass-stat-value">Tenants</div>
-                </div>
-                <div>
-                  <div class="glass-stat-label">Cashflow</div>
-                  <div class="glass-stat-value">Rent Ledger</div>
-                </div>
+              <div>
+                <div class="glass-stat-label">Agreements</div>
+                <div class="glass-stat-value">Tenants</div>
               </div>
-            @endif
+              <div>
+                <div class="glass-stat-label">Cashflow</div>
+                <div class="glass-stat-value">Rent Ledger</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

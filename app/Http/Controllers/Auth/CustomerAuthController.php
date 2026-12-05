@@ -47,7 +47,7 @@ class CustomerAuthController extends Controller
             'role' => 'customer',
         ])) {
             return back()
-                ->withErrors(['email' => 'Invalid customer email or password.'])
+                ->withErrors(['email' => 'Invalid email or password.'])
                 ->withInput($request->only('email', 'property_id'));
         }
 

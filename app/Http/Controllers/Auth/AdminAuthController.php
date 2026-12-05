@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,12 +16,7 @@ class AdminAuthController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        $totalUnits = Property::count();
-        $rentedUnits = Property::where('status', 'Rented')->count();
-        $monthlyTarget = (float) Property::where('status', 'Rented')->sum('monthly_rent');
-        $occupancyPct = $totalUnits > 0 ? round(($rentedUnits / $totalUnits) * 100, 1) : 0;
-
-        return view('admin.auth.login', compact('totalUnits', 'monthlyTarget', 'occupancyPct'));
+        return view('admin.auth.login');
     }
 
     public function login(Request $request): RedirectResponse
