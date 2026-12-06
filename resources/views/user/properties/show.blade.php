@@ -1,20 +1,122 @@
 @extends('layouts.user')
 
-@section('title', $property->name . ' — NexRent')
-@section('page', 'details')
-
-@push('styles')
-  <link rel="stylesheet" href="{{ asset('user/css/properties.css') }}">
-@endpush
-
-@section('content')
 @php
   $images = $property->images;
   $imageUrls = $images->isNotEmpty()
       ? $images->pluck('url')->values()->all()
       : [$property->primary_image_url];
   $isAvailable = $property->isAvailable();
+
+  $specBits = [$property->type];
+  if ($property->type !== 'Shops' && $property->bedrooms > 0) {
+      $specBits[] = $property->bedrooms . ' BHK';
+  }
+  if ($property->area_sqft) {
+      $specBits[] = $property->area_sqft . ' sq.ft';
+  }
+
+  $metaDesc = \Illuminate\Support\Str::limit(
+      trim(sprintf(
+          '%s (%s) in %s for ₹%s/month rent, ₹%s deposit. %s',
+          $property->name,
+          implode(', ', $specBits),
+          $property->location,
+          number_format($property->monthly_rent, 0),
+          number_format($property->security_deposit, 0),
+          strip_tags((string) $property->description)
+      )),
+      158
+  );
+
+  $schemaType = match ($property->type) {
+      'Apartment', 'Studio' => 'Apartment',
+      'House', 'Villa' => 'SingleFamilyResidence',
+      default => 'Place',
+  };
+
+  $listingEntity = [
+      '@type' => $schemaType,
+      'name' => $property->name,
+      'description' => strip_tags((string) $property->description),
+      'url' => $property->public_url,
+      'image' => $imageUrls,
+      'address' => [
+          '@type' => 'PostalAddress',
+          'streetAddress' => $property->address,
+          'addressLocality' => $property->location,
+          'addressCountry' => 'IN',
+      ],
+      'offers' => [
+          '@type' => 'Offer',
+          'price' => $property->monthly_rent,
+          'priceCurrency' => 'INR',
+          'availability' => $isAvailable ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          'url' => $property->public_url,
+      ],
+  ];
+
+  if ($property->type !== 'Shops' && $property->bedrooms > 0) {
+      $listingEntity['numberOfBedrooms'] = $property->bedrooms;
+  }
+  if ($property->bathrooms > 0) {
+      $listingEntity['numberOfBathroomsTotal'] = $property->bathrooms;
+  }
+  if ($property->area_sqft) {
+      $listingEntity['floorSize'] = [
+          '@type' => 'QuantitativeValue',
+          'value' => $property->area_sqft,
+          'unitCode' => 'FTK',
+      ];
+  }
+
+  $propertySchema = [
+      '@context' => 'https://schema.org',
+      '@graph' => [
+          [
+              '@type' => 'BreadcrumbList',
+              'itemListElement' => [
+                  [
+                      '@type' => 'ListItem',
+                      'position' => 1,
+                      'name' => 'Home',
+                      'item' => route('home'),
+                  ],
+                  [
+                      '@type' => 'ListItem',
+                      'position' => 2,
+                      'name' => 'Properties',
+                      'item' => route('properties.index'),
+                  ],
+                  [
+                      '@type' => 'ListItem',
+                      'position' => 3,
+                      'name' => $property->name,
+                      'item' => $property->public_url,
+                  ],
+              ],
+          ],
+          $listingEntity,
+      ],
+  ];
 @endphp
+
+@section('title', $property->name . ' in ' . $property->location . ' — ₹' . number_format($property->monthly_rent, 0) . '/mo | NexRent')
+@section('meta_description', $metaDesc)
+@section('canonical', $property->public_url)
+@section('og_type', 'product')
+@section('og_image', $imageUrls[0])
+@section('og_image_alt', $property->name . ' in ' . $property->location)
+@section('page', 'details')
+
+@push('styles')
+  <link rel="stylesheet" href="{{ asset('user/css/properties.css') }}">
+@endpush
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode($propertySchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
+@section('content')
 
 <div class="breadcrumb-bar">
   <div class="container">
@@ -32,7 +134,7 @@
   <div>
     <div class="gallery-card">
       <div class="gallery-main">
-        <img id="gallery-active-img" src="{{ $imageUrls[0] }}" alt="{{ $property->name }}">
+        <img id="gallery-active-img" src="{{ $imageUrls[0] }}" alt="{{ $property->name }} — {{ $property->type }} in {{ $property->location }}" fetchpriority="high" decoding="async">
         @if(count($imageUrls) > 1)
           <button type="button" id="gallery-prev-btn" class="gallery-nav-btn prev" aria-label="Previous image">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
@@ -46,7 +148,7 @@
       <div class="gallery-thumbs">
         @foreach($imageUrls as $index => $url)
           <button type="button" class="gallery-thumb {{ $index === 0 ? 'active' : '' }}" data-img-index="{{ $index }}" aria-label="View photo {{ $index + 1 }}">
-            <img src="{{ $url }}" alt="{{ $property->name }} photo {{ $index + 1 }}">
+            <img src="{{ $url }}" alt="{{ $property->name }} photo {{ $index + 1 }}" loading="lazy" decoding="async">
           </button>
         @endforeach
       </div>

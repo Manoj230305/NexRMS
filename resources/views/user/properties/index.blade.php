@@ -1,7 +1,50 @@
 @extends('layouts.user')
 
-@section('title', 'Our Properties — NexRent')
+@php
+  $hasActiveFilters = $filters['q'] !== ''
+      || $filters['type'] !== 'all'
+      || $filters['bedrooms'] !== 'all'
+      || ! empty($filters['minRent'])
+      || ! empty($filters['maxRent'])
+      || $filters['available_only']
+      || $filters['sort'] !== 'featured';
+
+  $listingTitle = $filters['type'] !== 'all'
+      ? $filters['type'] . ' for Rent — NexRent'
+      : 'Rental Properties, Homes & Shops — NexRent';
+
+  $listingItems = $properties->take(24)->values()->map(function ($prop, $idx) {
+      return [
+          '@type' => 'ListItem',
+          'position' => $idx + 1,
+          'url' => $prop->public_url,
+          'name' => $prop->name,
+      ];
+  })->all();
+
+  $listingSchema = [
+      '@context' => 'https://schema.org',
+      '@type' => 'CollectionPage',
+      'name' => $listingTitle,
+      'url' => route('properties.index'),
+      'description' => 'Browse ' . $totalCount . ' direct-owner rental properties including apartments, houses, villas, studios, and shops with transparent rent and zero brokerage.',
+      'mainEntity' => [
+          '@type' => 'ItemList',
+          'numberOfItems' => $properties->count(),
+          'itemListElement' => $listingItems,
+      ],
+  ];
+@endphp
+
+@section('title', $listingTitle)
+@section('meta_description', 'Browse ' . $totalCount . ' direct-owner rental apartments, houses, villas, studios, and commercial shops. Filter by rent, type, bedrooms, and availability with zero brokerage.')
+@section('canonical', route('properties.index'))
+@section('robots', $hasActiveFilters ? 'noindex, follow' : 'index, follow, max-image-preview:large')
 @section('page', 'properties')
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode($listingSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('user/css/properties.css') }}">

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
 
 class Property extends Model
 {
@@ -84,5 +85,20 @@ class Property extends Model
         }
 
         return asset('user/assets/images/prop-apartment-1.jpg');
+    }
+
+    public function getSlugAttribute(): string
+    {
+        $slug = Str::slug(trim($this->name . ' ' . $this->location));
+
+        return $slug !== '' ? $slug : 'property-' . $this->id;
+    }
+
+    public function getPublicUrlAttribute(): string
+    {
+        return route('properties.show', [
+            'property' => $this->id,
+            'slug' => $this->slug,
+        ]);
     }
 }

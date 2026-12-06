@@ -1,12 +1,48 @@
 @extends('layouts.user')
 
-@section('title', 'NexRent — Find Your Perfect Place to Call Home')
+@section('title', 'NexRent — Direct-Owner Homes, Apartments & Shops for Rent')
+@section('meta_description', 'Explore ' . $totalProperties . '+ direct-owner rental apartments, houses, villas, studios, and commercial shops with transparent monthly rent and zero brokerage at NexRent.')
+@section('canonical', route('home'))
+@section('og_image', asset('user/assets/images/hero-home.jpg'))
+@section('og_image_alt', 'Modern residential rental properties managed by NexRent')
 @section('page', 'home')
+
+@push('schema')
+@php
+  $homeSchema = [
+      '@context' => 'https://schema.org',
+      '@graph' => [
+          [
+              '@type' => 'WebSite',
+              'name' => 'NexRent',
+              'url' => route('home'),
+              'potentialAction' => [
+                  '@type' => 'SearchAction',
+                  'target' => route('properties.index') . '?q={search_term_string}',
+                  'query-input' => 'required name=search_term_string',
+              ],
+          ],
+          [
+              '@type' => 'RealEstateAgent',
+              'name' => 'NexRent',
+              'url' => route('home'),
+              'image' => asset('user/assets/images/hero-home.jpg'),
+              'description' => 'Direct-owner residential and commercial rental homes including apartments, houses, villas, studios, and shops with zero brokerage.',
+              'telephone' => $ownerInfo['mobile'] ?? '+91 9842392135',
+              'email' => $ownerInfo['email'] ?? 'chiwakumar1972@gmail.com',
+              'areaServed' => 'Madurai, Tamil Nadu, India',
+              'priceRange' => '₹₹',
+          ],
+      ],
+  ];
+@endphp
+<script type="application/ld+json">{!! json_encode($homeSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <!-- Hero Section -->
 <section class="hero-section">
-  <img src="{{ asset('user/assets/images/hero-home.jpg') }}" alt="Modern residential apartment exterior" class="hero-bg">
+  <img src="{{ asset('user/assets/images/hero-home.jpg') }}" alt="Modern residential apartment exterior" class="hero-bg" width="1376" height="768" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div>
   <div class="container">
     <div class="hero-content">
@@ -113,7 +149,7 @@
     <div class="about-shell">
       <div class="about-grid">
         <div class="about-media">
-          <img src="{{ asset('user/assets/images/prop-villa-1.jpg') }}" alt="NexRent quality residential and commercial properties">
+          <img src="{{ asset('user/assets/images/prop-villa-1.jpg') }}" alt="NexRent quality residential and commercial properties" loading="lazy" decoding="async">
           <div class="about-media-scrim" aria-hidden="true"></div>
           <div class="about-highlight-card">
             <div class="about-stat">

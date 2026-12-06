@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Property;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -87,8 +88,12 @@ class PropertyController extends Controller
         ]);
     }
 
-    public function show(Property $property): View
+    public function show(Property $property, ?string $slug = null): View|RedirectResponse
     {
+        if ($slug !== null && $slug !== $property->slug) {
+            return redirect()->to($property->public_url, 301);
+        }
+
         $property->load('images');
 
         return view('user.properties.show', [

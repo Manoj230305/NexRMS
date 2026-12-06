@@ -5,7 +5,7 @@
 @endphp
 <article class="property-card" data-property-id="{{ $property->id }}">
   <div class="property-media">
-    <img src="{{ $property->primary_image_url }}" alt="{{ $property->name }}" loading="lazy">
+    <img src="{{ $property->primary_image_url }}" alt="{{ $property->name }} — {{ $property->type }} in {{ $property->location }}" loading="lazy" decoding="async">
     <span class="availability-badge {{ $isAvailable ? 'badge-available' : 'badge-unavailable' }}">
       {{ $isAvailable ? 'Available' : 'Unavailable' }}
     </span>
@@ -43,7 +43,7 @@
         {{ $property->type }}
       </span>
     </div>
-    <a href="{{ route('properties.show', $property) }}" class="btn btn-primary btn-block">
+    <a href="{{ $property->public_url }}" class="btn btn-primary btn-block">
       View Details
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>

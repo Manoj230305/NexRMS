@@ -1,6 +1,7 @@
 @extends('layouts.user')
 
 @section('title', 'Booking Request Submitted — NexRent')
+@section('robots', 'noindex, nofollow')
 @section('page', 'booking-success')
 
 @push('styles')

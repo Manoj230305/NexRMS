@@ -1,6 +1,9 @@
 @extends('layouts.user')
 
-@section('title', 'Register — NexRent')
+@section('title', 'Create Customer Account — NexRent')
+@section('meta_description', 'Create a NexRent customer account to send rental booking requests directly to the property owner.')
+@section('robots', 'noindex, nofollow')
+@section('canonical', route('register'))
 @section('page', 'register')
 
 @push('styles')

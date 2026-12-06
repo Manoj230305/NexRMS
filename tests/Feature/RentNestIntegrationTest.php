@@ -101,14 +101,37 @@ class RentNestIntegrationTest extends TestCase
             ->assertSee('+91 9842392135')
             ->assertSee('chiwakumar1972@gmail.com')
             ->assertDontSee($this->owner()->email)
+            ->assertSee('<meta name="description"', false)
+            ->assertSee('<link rel="canonical"', false)
+            ->assertSee('property="og:title"', false)
+            ->assertSee('application/ld+json', false)
+            ->assertSee('RealEstateAgent', false)
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
             ->assertHeader('X-Content-Type-Options', 'nosniff');
 
         $this->get('/properties')->assertOk()->assertSee('Our Properties');
-        $this->get('/properties?q=Madurai&available_only=1')->assertOk();
+        $this->get('/properties?q=Madurai&available_only=1')
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex, follow">', false);
 
         $prop = Property::where('status', 'Available')->firstOrFail();
         $this->get("/properties/{$prop->id}")->assertOk()->assertSee($prop->name)->assertSee('Book Now');
+        $this->get($prop->public_url)
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="' . e($prop->public_url) . '"', false)
+            ->assertSee('BreadcrumbList', false);
+
+        $this->get("/properties/{$prop->id}/outdated-slug")
+            ->assertStatus(301)
+            ->assertRedirect($prop->public_url);
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee('<urlset', false)
+            ->assertSee($prop->public_url, false);
+
+        $this->get('/login')->assertOk()->assertSee('noindex, nofollow', false);
+        $this->get('/register')->assertOk()->assertSee('noindex, nofollow', false);
     }
 
     public function test_route_protection_and_property_preservation_across_customer_login(): void

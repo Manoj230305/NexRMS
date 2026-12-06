@@ -1,17 +1,46 @@
+@php
+  $seoTitle = trim($__env->yieldContent('title', 'NexRent — Direct-Owner Homes, Apartments & Shops for Rent'));
+  $seoDescription = trim($__env->yieldContent('meta_description', 'Browse verified direct-owner apartments, family houses, villas, studios, and commercial shops for rent with transparent pricing and zero brokerage at NexRent.'));
+  $seoCanonical = trim($__env->yieldContent('canonical', url()->current()));
+  $seoRobots = trim($__env->yieldContent('robots', 'index, follow, max-image-preview:large'));
+  $seoOgType = trim($__env->yieldContent('og_type', 'website'));
+  $seoOgImage = trim($__env->yieldContent('og_image', asset('user/assets/images/hero-home.jpg')));
+  $seoOgImageAlt = trim($__env->yieldContent('og_image_alt', 'NexRent — Direct-Owner Rental Properties'));
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', 'NexRent — Find Your Perfect Place to Call Home')</title>
+  <title>{{ $seoTitle }}</title>
+  <meta name="description" content="{{ $seoDescription }}">
+  <meta name="robots" content="{{ $seoRobots }}">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="canonical" href="{{ $seoCanonical }}">
   <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
   <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
+
+  <meta property="og:site_name" content="NexRent">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="{{ $seoOgType }}">
+  <meta property="og:title" content="{{ $seoTitle }}">
+  <meta property="og:description" content="{{ $seoDescription }}">
+  <meta property="og:url" content="{{ $seoCanonical }}">
+  <meta property="og:image" content="{{ $seoOgImage }}">
+  <meta property="og:image:alt" content="{{ $seoOgImageAlt }}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $seoTitle }}">
+  <meta name="twitter:description" content="{{ $seoDescription }}">
+  <meta name="twitter:image" content="{{ $seoOgImage }}">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('user/css/style.css') }}">
   @stack('styles')
   <link rel="stylesheet" href="{{ asset('user/css/responsive.css') }}">
+  @stack('schema')
 </head>
 <body data-page="@yield('page', 'home')">
   <header id="site-header" class="site-header">

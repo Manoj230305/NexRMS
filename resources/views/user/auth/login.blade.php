@@ -1,6 +1,9 @@
 @extends('layouts.user')
 
-@section('title', 'Login — NexRent')
+@section('title', 'Customer Login — NexRent')
+@section('meta_description', 'Log in to your NexRent customer account to submit a rental booking request directly to the property owner.')
+@section('robots', 'noindex, nofollow')
+@section('canonical', route('login'))
 @section('page', 'login')
 
 @push('styles')
